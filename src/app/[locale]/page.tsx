@@ -16,20 +16,18 @@ const copy = {
     heroText: "Backend engineering, automatización de infraestructura y seguridad aplicada al desarrollo de software.",
     projects: "Explorar proyectos",
     contact: "Hablemos",
-    aboutEyebrow: "01 / PERFIL",
+    aboutEyebrow: "Perfil",
     aboutTitle: "Ingeniería con mentalidad de sistemas.",
-    aboutDescription: "Desarrollo backend, seguridad de la información y prácticas DevOps en un mismo enfoque.",
-    stackEyebrow: "02 / TECNOLOGÍAS",
-    stackTitle: "Mi stack técnico.",
-    stackDescription: "Herramientas y conceptos con los que he trabajado en desarrollo, infraestructura y seguridad.",
-    experienceEyebrow: "03 / TRAYECTORIA",
+    stackEyebrow: "Tecnologías",
+    stackTitle: "Stack técnico.",
+    stackDescription: "Herramientas y principios aplicados en desarrollo backend, infraestructura y seguridad.",
+    experienceEyebrow: "Trayectoria",
     experienceTitle: "Experiencia profesional.",
-    experienceDescription: "Roles, responsabilidades y resultados de mi recorrido profesional.",
-    projectsEyebrow: "04 / TRABAJO",
-    projectsTitle: "Proyectos en GitHub.",
+    projectsEyebrow: "Trabajo seleccionado",
+    projectsTitle: "Proyectos destacados.",
     projectsDescription: "Repositorios públicos cargados desde GitHub. Los proyectos destacados se pueden ampliar manualmente.",
-    certificationsEyebrow: "05 / FORMACIÓN",
-    certificationsTitle: "Educación y aprendizaje continuo.",
+    certificationsEyebrow: "Formación",
+    certificationsTitle: "Educación y certificaciones.",
     education: "Formación académica",
     certificates: "Certificaciones",
     additional: "Formación complementaria",
@@ -37,9 +35,9 @@ const copy = {
     blogTitle: "Ideas, aprendizajes y notas técnicas.",
     blogText: "Un espacio para compartir soluciones, experimentos, documentación y novedades sobre tecnología.",
     blogButton: "Visitar el blog",
-    contactEyebrow: "07 / CONTACTO",
+    contactEyebrow: "Contacto",
     contactTitle: "¿Construimos algo confiable?",
-    contactText: "Si tienes una oportunidad, una idea o quieres conversar sobre tecnología, puedes escribirme.",
+    contactText: "Si tienes una oportunidad en backend, DevOps o seguridad de la información, podemos conversar directamente.",
     email: "Enviar un correo",
     footer: "Diseñado y construido con Next.js. Desplegado para la web.",
     terminal: "sistema",
@@ -51,20 +49,18 @@ const copy = {
     heroText: "Backend engineering, infrastructure automation, and security applied to software development.",
     projects: "Explore projects",
     contact: "Let's talk",
-    aboutEyebrow: "01 / PROFILE",
-    aboutTitle: "Engineering with a systems mindset.",
-    aboutDescription: "Backend development, information security, and DevOps practices in one approach.",
-    stackEyebrow: "02 / TECHNOLOGIES",
-    stackTitle: "My technical stack.",
-    stackDescription: "Tools and concepts I have worked with across software, infrastructure, and security.",
-    experienceEyebrow: "03 / CAREER",
+    aboutEyebrow: "Profile",
+    aboutTitle: "Systems-minded engineering.",
+    stackEyebrow: "Technologies",
+    stackTitle: "Technical stack.",
+    stackDescription: "Tools and principles applied across backend development, infrastructure, and security.",
+    experienceEyebrow: "Background",
     experienceTitle: "Professional experience.",
-    experienceDescription: "Roles, responsibilities, and outcomes from my professional journey.",
-    projectsEyebrow: "04 / WORK",
-    projectsTitle: "GitHub projects.",
+    projectsEyebrow: "Selected work",
+    projectsTitle: "Featured projects.",
     projectsDescription: "Public repositories loaded from GitHub. Featured case studies can be curated separately.",
-    certificationsEyebrow: "05 / LEARNING",
-    certificationsTitle: "Education and continuous learning.",
+    certificationsEyebrow: "Education",
+    certificationsTitle: "Education & certifications.",
     education: "Education",
     certificates: "Certifications",
     additional: "Additional learning",
@@ -72,9 +68,9 @@ const copy = {
     blogTitle: "Ideas, learnings, and technical notes.",
     blogText: "A space to share solutions, experiments, documentation, and technology updates.",
     blogButton: "Visit the blog",
-    contactEyebrow: "07 / CONTACT",
+    contactEyebrow: "Contact",
     contactTitle: "Shall we build something reliable?",
-    contactText: "Have an opportunity, an idea, or want to talk technology? Feel free to reach out.",
+    contactText: "If you have an opportunity in backend, DevOps, or information security, we can talk directly.",
     email: "Send an email",
     footer: "Designed and built with Next.js. Deployed for the web.",
     terminal: "system",
@@ -135,8 +131,8 @@ export default async function Home({
           <a className="scroll-cue" href="#about"><ArrowDown size={15} /> SCROLL TO EXPLORE</a>
         </section>
 
-        <section className="section shell" id="about">
-          <SectionHeading eyebrow={t.aboutEyebrow} title={t.aboutTitle} description={t.aboutDescription} />
+        <section className="section shell" id="perfil">
+          <SectionHeading eyebrow={t.aboutEyebrow} title={t.aboutTitle} />
           <div className="about-grid">
             <div className="about-copy">
               <p>{profile.summary[lang]}</p>
@@ -154,7 +150,7 @@ export default async function Home({
 
         <section className="section section-alt" id="stack">
           <div className="shell">
-            <SectionHeading eyebrow={t.stackEyebrow} title={t.stackTitle} description={t.stackDescription} />
+            <SectionHeading variant="split" eyebrow={t.stackEyebrow} title={t.stackTitle} description={t.stackDescription} />
             <div className="stack-grid">
               {stack.map((group, index) => (
                 <article className="stack-card" key={group.title}>
@@ -168,8 +164,8 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="section shell" id="experience">
-          <SectionHeading eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDescription} />
+        <section className="section shell" id="experiencia">
+          <SectionHeading eyebrow={t.experienceEyebrow} title={t.experienceTitle} />
           <div className="timeline">
             {experience.map((item, index) => (
               <article className="timeline-item" key={`${item.company}-${item.period.es}`}>
@@ -184,15 +180,15 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="section section-alt" id="projects">
+        <section className="section section-alt" id="proyectos">
           <div className="shell">
-            <SectionHeading eyebrow={t.projectsEyebrow} title={t.projectsTitle} description={t.projectsDescription} />
+            <SectionHeading variant="split" eyebrow={t.projectsEyebrow} title={t.projectsTitle} description={t.projectsDescription} />
             <ProjectGrid repos={repos} locale={lang} />
             <div className="section-bottom-link"><a className="text-link" href={profile.github} target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} /></a></div>
           </div>
         </section>
 
-        <section className="section shell" id="learning">
+        <section className="section shell" id="formacion">
           <SectionHeading eyebrow={t.certificationsEyebrow} title={t.certificationsTitle} />
           <div className="learning-grid">
             <div className="learning-panel">
@@ -216,8 +212,8 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="section shell contact-section" id="contact">
-          <SectionHeading eyebrow={t.contactEyebrow} title={t.contactTitle} description={t.contactText} />
+        <section className="section shell contact-section" id="contacto">
+          <SectionHeading eyebrow={t.contactEyebrow} title={t.contactTitle} description={t.contactText} className="mb-8" />
           <div className="contact-card">
             <div><p className="eyebrow">{"LET'S CONNECT"}</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a></div>
             <div className="contact-actions">

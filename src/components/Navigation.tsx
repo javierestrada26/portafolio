@@ -1,26 +1,85 @@
 import Link from "next/link";
 
+const navItems = {
+  es: [
+    { label: "Sobre mí", path: "#perfil" },
+    { label: "Stack", path: "#stack" },
+    { label: "Experiencia", path: "#experiencia" },
+    { label: "Proyectos", path: "#proyectos" },
+    { label: "Formación", path: "#formacion" },
+    { label: "Blog", path: "/blog" },
+    { label: "Contacto", path: "#contacto" },
+  ],
+  en: [
+    { label: "About", path: "#perfil" },
+    { label: "Stack", path: "#stack" },
+    { label: "Experience", path: "#experiencia" },
+    { label: "Projects", path: "#proyectos" },
+    { label: "Education", path: "#formacion" },
+    { label: "Blog", path: "/blog" },
+    { label: "Contact", path: "#contacto" },
+  ],
+} as const;
+
 export function Navigation({ locale }: { locale: string }) {
   const es = locale === "es";
-  const items = es
-    ? [["Sobre mí", "#about"], ["Stack", "#stack"], ["Experiencia", "#experience"], ["Proyectos", "#projects"], ["Blog", `/${locale}/blog`], ["Contacto", "#contact"]]
-    : [["About", "#about"], ["Stack", "#stack"], ["Experience", "#experience"], ["Projects", "#projects"], ["Blog", `/${locale}/blog`], ["Contact", "#contact"]];
+  const items = es ? navItems.es : navItems.en;
 
   return (
-    <header className="site-header">
-      <Link href={`/${locale}`} className="brand" aria-label="Home">
-        <span className="brand-mark">RE</span>
-        <span>RODRIGO<span className="brand-muted">.DEV</span></span>
-      </Link>
-      <nav className="nav-links" aria-label="Main navigation">
-        {items.map(([label, href]) => (
-          <Link key={label} href={href}>{label}</Link>
-        ))}
-      </nav>
-      <div className="language-switch">
-        <Link href="/es" className={es ? "active" : ""}>ES</Link>
-        <span>/</span>
-        <Link href="/en" className={!es ? "active" : ""}>EN</Link>
+    <header className="sticky top-0 z-40 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 bg-light-surface/95 dark:bg-dark-surface/95">
+      <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <Link
+          href={`/${locale}`}
+          className="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded"
+        >
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-primary/40 dark:border-dark-primary/40 bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-label-sm text-light-primary dark:text-dark-primary transition-colors duration-state-change group-hover:border-dark-primary">
+            RE
+          </span>
+          <span className="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tracking-wider">
+            RODRIGO.DEV
+          </span>
+        </Link>
+
+        <nav
+          aria-label={es ? "Navegación principal" : "Main navigation"}
+          className="hidden md:flex items-center gap-gutter-lg"
+        >
+          {items.map((item) => (
+            <Link
+              key={item.label}
+              href={`/${locale}${item.path}`}
+              className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <Link
+            href="/es"
+            aria-current={es ? "true" : undefined}
+            className={
+              es
+                ? "text-light-primary dark:text-dark-primary"
+                : "hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+            }
+          >
+            ES
+          </Link>
+          <span className="text-light-outline dark:text-dark-outline">/</span>
+          <Link
+            href="/en"
+            aria-current={es ? undefined : "true"}
+            className={
+              es
+                ? "hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                : "text-light-primary dark:text-dark-primary"
+            }
+          >
+            EN
+          </Link>
+        </div>
       </div>
     </header>
   );
