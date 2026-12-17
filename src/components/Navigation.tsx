@@ -42,7 +42,7 @@ export function Navigation({ locale }: { locale: string }) {
 
         <nav
           aria-label={es ? "Navegación principal" : "Main navigation"}
-          className="hidden md:flex items-center gap-gutter-lg"
+          className="hidden md:flex items-center gap-gutter-md lg:gap-gutter-lg"
         >
           {items.map((item) => (
             <Link

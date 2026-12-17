@@ -7,6 +7,7 @@ import { AdditionalLearning } from "@/components/AdditionalLearning";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { profile } from "@/data/profile";
 import { stack } from "@/data/stack";
+import { stackTechnologyIcons } from "@/data/stackIcons";
 import { experience } from "@/data/experience";
 import { certifications } from "@/data/certifications";
 
@@ -219,7 +220,7 @@ export default async function Home({
                 key={group.title}
                 className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md"
               >
-                <header className="flex items-center justify-between">
+                <header className="flex items-center justify-between md:h-6">
                   <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                     {group.title}
                   </h3>
@@ -227,18 +228,22 @@ export default async function Home({
                     {stackIcons[index]}
                   </span>
                 </header>
-                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant md:h-10">
                   {group.description[lang]}
                 </p>
-                <div className="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
-                  {group.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  {group.technologies.map((tech) => {
+                    const Icon = stackTechnologyIcons[tech];
+                    return (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center gap-gutter-xs px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >
+                        <Icon size={14} className="shrink-0" aria-hidden="true" />
+                        {tech}
+                      </span>
+                    );
+                  })}
                 </div>
               </article>
             ))}

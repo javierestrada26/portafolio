@@ -1,12 +1,6 @@
 import type { LocalizedText } from "./types";
 
-export type StackGroup = {
-  title: string;
-  description: LocalizedText;
-  technologies: string[];
-};
-
-export const stack: StackGroup[] = [
+const stackGroups = [
   {
     // Backend Development + Real-Time Communication fusionados (10 tecnologías).
     title: "Backend & Real-Time",
@@ -90,4 +84,15 @@ export const stack: StackGroup[] = [
       "AI Code Validation",
     ],
   },
-];
+] as const;
+
+// Unión de los 41 nombres actuales del stack, derivada de los datos.
+export type StackTechnologyName = (typeof stackGroups)[number]["technologies"][number];
+
+export type StackGroup = {
+  title: string;
+  description: LocalizedText;
+  technologies: readonly StackTechnologyName[];
+};
+
+export const stack: readonly StackGroup[] = stackGroups;
