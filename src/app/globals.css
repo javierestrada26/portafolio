@@ -61,13 +61,9 @@
   --color-dark-outline: #8d90a0;
   --color-dark-outline-variant: #434655;
 
-  /* -- Tipografías (los pesos se cargan con next/font en el paso 3) ----- */
-  --font-display: "Wix Madefor Display", sans-serif;
-  --font-headline: "Wix Madefor Display", sans-serif;
-  --font-title: "Instrument Sans", sans-serif;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-label: "Instrument Sans", sans-serif;
-  --font-mono: "Source Code Pro", monospace;
+  /* -- Tipografías --------------------------------------------------------
+     Conectadas a las variables de next/font en el paso 3 (ver bloque
+     `@theme inline` tras este bloque). */
 
   /* -- Tamaños tipográficos --------------------------------------------- */
   --text-display-lg: 56px;
@@ -177,6 +173,40 @@
       transform: translateY(0);
     }
   }
+}
+
+/* Tipografías conectadas a las variables de next/font. Con `inline`, la
+   utilidad emite el valor resuelto en lugar de una referencia intermedia,
+   el patrón que la documentación de Tailwind v4 recomienda cuando un token
+   referencia otra variable. El nombre literal actúa de respaldo. */
+@theme inline {
+  --font-display: var(--font-wix-madefor-display), "Wix Madefor Display", sans-serif;
+  --font-headline: var(--font-wix-madefor-display), "Wix Madefor Display", sans-serif;
+  --font-title: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-body: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-label: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+}
+
+/* Iconos Material Symbols: la hoja de estilos de Google provee la clase
+   base (font-family + ligaduras); este bloque replica el refinamiento de
+   la referencia y añade `font-feature-settings` estándar para que las
+   ligaduras funcionen también fuera de motores webkit. */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
 }
 
 /* Accesibilidad: replica el bloque de motion-reduce de la referencia. */
