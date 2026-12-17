@@ -1,0 +1,904 @@
+<!DOCTYPE html><html lang="es" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodrigo Estrada — Backend, DevOps &amp; Security Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-online': '#34D399',
+        'on-status-online': '#042F1E',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-on-surface': '#191B23',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-on-surface': '#E1E2ED',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'section-reveal': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'section-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'section-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 80ms; }
+    .delay-2 { animation-delay: 160ms; }
+    .delay-3 { animation-delay: 240ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 bg-light-surface/95 dark:bg-dark-surface/95">
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-primary/40 dark:border-dark-primary/40 bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-label-sm text-light-primary dark:text-dark-primary transition-colors duration-state-change group-hover:border-dark-primary">RE</span>
+          <span class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tracking-wider">RODRIGO.DEV</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#perfil" data-i18n="nav_about" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Sobre mí</a>
+          <a href="#stack" data-i18n="nav_stack" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Stack</a>
+          <a href="#experiencia" data-i18n="nav_exp" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Experiencia</a>
+          <a href="#proyectos" data-i18n="nav_projects" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Proyectos</a>
+          <a href="#formacion" data-i18n="nav_edu" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Formación</a>
+          <a href="#contacto" data-i18n="nav_contact" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="lang-toggle" type="button" aria-label="Cambiar idioma" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span id="lang-es" class="text-light-primary dark:text-dark-primary">ES</span>
+            <span class="text-light-outline dark:text-dark-outline">/</span>
+            <span id="lang-en">EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="inicio" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl pt-16 pb-20 md:pt-24 md:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg animate-enter">
+            <!-- Status Chip -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-status-online" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" data-i18n="hero_status">Abierto a oportunidades · Loja, Ecuador</span>
+            </span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">
+                BACKEND ENGINEERING · DEVOPS · SECURITY
+              </span>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" data-i18n="hero_title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Construyendo sistemas confiables y seguros.</h1>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" data-i18n="hero_subtitle" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">Backend engineering, automatización de infraestructura y seguridad aplicada al desarrollo de software.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#proyectos" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg" data-i18n="hero_cta_projects">Explorar proyectos</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+
+              <a href="#contacto" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg" data-i18n="hero_cta_contact">Hablemos</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">work</span>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:estrada.rj@outlook.com" class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+                <span>estrada.rj@outlook.com</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Minimalist Terminal Card -->
+          <div class="lg:col-span-5 animate-enter delay-2">
+            <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/40 overflow-hidden">
+              <!-- Terminal Header -->
+              <div class="px-gutter-md py-3 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex items-center justify-between bg-light-surface-container-low/50 dark:bg-dark-surface-container-low/50">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+                </div>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">profile.ts</span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-label-sm text-status-online">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status-online" aria-hidden="true"></span>
+                  <span>operativo</span>
+                </span>
+              </div>
+
+              <!-- Terminal Tabs -->
+              <div class="px-gutter-md pt-2 border-b border-light-outline-variant/20 dark:border-dark-outline-variant/20 flex items-center gap-gutter-md">
+                <button type="button" data-term-tab="profile" class="term-tab pb-2 font-mono text-label-sm text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary transition-colors duration-state-change">profile.ts</button>
+                <button type="button" data-term-tab="security" class="term-tab pb-2 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border-b-2 border-transparent hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">security.yml</button>
+              </div>
+
+              <!-- Terminal Body -->
+              <div class="p-gutter-lg font-mono text-mono-md">
+                <div id="term-panel-profile" class="space-y-1">
+                  <p><span class="text-light-primary dark:text-dark-primary">const</span> <span class="text-light-on-surface dark:text-dark-on-surface">engineer</span> = {</p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">name:</span> <span class="text-status-online">&#34;Rodrigo Estrada&#34;</span>,</p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">focus:</span> <span class="text-status-online">&#34;Backend &amp; DevOps&#34;</span>,</p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">security:</span> <span class="text-status-online">&#34;by design&#34;</span>,</p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">automation:</span> <span class="text-status-online">&#34;CI/CD &amp; Docker&#34;</span>,</p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">cloud:</span> [<span class="text-status-online">&#34;GCP&#34;</span>, <span class="text-status-online">&#34;Railway&#34;</span>]</p>
+                  <p>};</p>
+                  <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+                    <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant">$ whoami</p>
+                    <p class="text-light-primary dark:text-dark-primary">Ingeniero en Sistemas · Loja, EC</p>
+                  </div>
+                </div>
+
+                <div id="term-panel-security" class="space-y-1" hidden>
+                  <p><span class="text-light-primary dark:text-dark-primary">controls:</span></p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">access:</span> <span class="text-status-online">RBAC / Least Privilege</span></p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">auth:</span> <span class="text-status-online">OAuth 2.0 / JWT</span></p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">audit:</span> <span class="text-status-online">Traceability &amp; SoD</span></p>
+                  <p><span class="text-light-primary dark:text-dark-primary">impact:</span></p>
+                  <p class="pl-4"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">risk_reduction:</span> <span class="text-status-online">&#34;-95% COBIS IAM&#34;</span></p>
+                  <div class="pt-gutter-md mt-gutter-md border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+                    <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant">$ status --check</p>
+                    <p class="text-light-primary dark:text-dark-primary">All controls verified</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+        <hr class="border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+      </div>
+
+      <!-- Perfil / Sobre mí -->
+      <section id="perfil" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-i18n="about_eyebrow">Perfil</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-i18n="about_title">Ingeniería con mentalidad de sistemas.</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-i18n="about_p1">
+              Ingeniero en Sistemas con base en seguridad de la información y desarrollo backend, orientado a DevOps. Construyo APIs y soluciones con JavaScript/TypeScript, trabajo con contenedores y automatización CI/CD, y aplico controles como RBAC, OAuth 2.0 y JWT.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-i18n="about_p2">
+              Conecto el desarrollo con la operación aplicando seguridad desde el diseño. También integro AI-Assisted y Spec-Driven Development con OpenCode, validando cada cambio antes de integrarlo.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm transition-colors duration-card-hover hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Backend first</h3>
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">code</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                APIs, servicios desacoplados, arquitectura limpia y mantenibilidad.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm transition-colors duration-card-hover hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Automation</h3>
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">cloud_sync</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Contenedores, flujos CI/CD y despliegues reproducibles en la nube.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm transition-colors duration-card-hover hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Security mindset</h3>
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Control de acceso, mínimo privilegio y trazabilidad end-to-end.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm transition-colors duration-card-hover hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Continuous learning</h3>
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">terminal</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Especificaciones técnicas, validación continua y flujos asistidos por IA.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+        <hr class="border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+      </div>
+
+      <!-- Stack Técnico (6 balanced cards in 3x2 grid — no orphan 7th card) -->
+      <section id="stack" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-i18n="stack_eyebrow">Tecnologías</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="stack_title">Stack técnico.</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md" data-i18n="stack_subtitle">
+            Herramientas y principios aplicados en desarrollo backend, infraestructura y seguridad.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- 1. Backend & Real-Time -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Backend &amp; Real-Time</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">dns</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Diseño de APIs, microservicios y comunicación bidireccional.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Node.js</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NestJS</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TypeScript</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Express</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WebSockets</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clean Arch</span>
+            </div>
+          </article>
+
+          <!-- 2. DevOps & Cloud -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">DevOps &amp; Cloud</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">deployed_code</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Contenedores, orquestación y pipelines automatizados.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Docker</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kubernetes</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">GitHub Actions</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Google Cloud</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Railway</span>
+            </div>
+          </article>
+
+          <!-- 3. Security & DevSecOps -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Security &amp; DevSecOps</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">shield</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Gestión de identidades, control de acceso y trazabilidad.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RBAC</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OAuth 2.0</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">JWT</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Least Privilege</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IAM</span>
+            </div>
+          </article>
+
+          <!-- 4. Databases & Data -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Databases &amp; Data</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">database</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Persistencia relacional, caché distribuido y modelado de datos.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PostgreSQL</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prisma</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MongoDB</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Redis</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Firestore</span>
+            </div>
+          </article>
+
+          <!-- 5. Frontend Development -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Frontend Development</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">web</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Interfaces web responsivas y aplicaciones multiplataforma.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">React</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Angular</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">React Native</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HTML5 / CSS3</span>
+            </div>
+          </article>
+
+          <!-- 6. AI-Assisted Development -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">AI-Assisted Engineering</h3>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Especificaciones técnicas, revisión estricta y validación de código.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OpenCode</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Spec-Driven</span>
+              <span class="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Code Validation</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+        <hr class="border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+      </div>
+
+      <!-- Experiencia Profesional -->
+      <section id="experiencia" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+        <div class="flex flex-col gap-gutter-sm mb-12">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-i18n="exp_eyebrow">Trayectoria</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="exp_title">Experiencia profesional.</h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant/25 dark:divide-dark-outline-variant/25">
+          <!-- Role 1 -->
+          <article class="py-8 first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-4 flex flex-col gap-1">
+              <time class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Oct 2025 — Abr 2026</time>
+              <span class="font-body text-body-sm text-light-primary dark:text-dark-primary">Coopmego · Cooperativa financiera</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loja, Ecuador</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Analista de Seguridad de la Información</h3>
+              <ul class="space-y-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+                <li>Implementé control de acceso basado en roles (RBAC) en el sistema financiero COBIS, gestionando credenciales de más de 100 usuarios y reduciendo en un <span class="text-light-on-surface dark:text-dark-on-surface tabular-nums font-medium">95%</span> los riesgos de acceso no autorizado.</li>
+                <li>Resolví más de 40 incidencias de permisos en sistemas unificados internos con un tiempo de respuesta promedio inferior a <span class="text-light-on-surface dark:text-dark-on-surface tabular-nums font-medium">1 hora</span>.</li>
+                <li>Administré el ciclo de vida completo de identidades (provisión, cambios de rol y desactivación) bajo principios de mínimo privilegio y segregación de funciones.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="py-8 grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-4 flex flex-col gap-1">
+              <time class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Ago 2023 — Oct 2023</time>
+              <span class="font-body text-body-sm text-light-primary dark:text-dark-primary">Funeraria Jaramillo</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loja, Ecuador</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Pasante de Ingeniería de Datos</h3>
+              <ul class="space-y-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+                <li>Contribuí en pruebas y validación de migración de datos entre sistemas ERP (ERPNext y PostgreSQL), reduciendo en un <span class="text-light-on-surface dark:text-dark-on-surface tabular-nums font-medium">80%</span> los riesgos de pérdida de información.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="py-8 grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-4 flex flex-col gap-1">
+              <time class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Abr 2022 — Feb 2023</time>
+              <span class="font-body text-body-sm text-light-primary dark:text-dark-primary">UTPL (XR-LAB)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loja, Ecuador</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Desarrollador Web — Pasante</h3>
+              <ul class="space-y-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+                <li>Diseñé y desarrollé un sistema web para la gestión de asistencia de laboratorio, reduciendo el tiempo de registro manual en un <span class="text-light-on-surface dark:text-dark-on-surface tabular-nums font-medium">60%</span> (de 30 a 12 minutos diarios).</li>
+                <li>Implementé autenticación segura con Firebase Authentication (JWT) y consultas en tiempo real con Firestore.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="py-8 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-4 flex flex-col gap-1">
+              <time class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Oct 2020 — Mar 2021</time>
+              <span class="font-body text-body-sm text-light-primary dark:text-dark-primary">Coopmego</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loja, Ecuador</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Pasante — Soporte Técnico / HelpDesk</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Atención de incidencias de primer nivel, diagnóstico de estaciones de trabajo y soporte operativo a usuarios internos.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+        <hr class="border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+      </div>
+
+      <!-- Proyectos Destacados (Curated 2x2 instead of 9 raw repo cards) -->
+      <section id="proyectos" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-i18n="proj_eyebrow">Trabajo seleccionado</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="proj_title">Proyectos destacados.</h2>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            <span data-i18n="proj_all">Ver todos en GitHub</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Project 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-lg transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary">API &amp; ARCHITECTURE</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">★ 1</span>
+              </header>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Event Manager API</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Servicio RESTful en TypeScript para gestión de eventos con validación de esquemas, autenticación JWT y control de acceso por roles.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TypeScript · Node.js · PostgreSQL</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Código</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-lg transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary">AUTOMATION &amp; WEBHOOKS</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">★ 1</span>
+              </header>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">GitHub Webhooks + Discord</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Integración orientada a eventos con verificación criptográfica de firmas HMAC y alertas en tiempo real hacia canales de Discord.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TypeScript · Express · Webhooks</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Código</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-lg transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary">CLEAN ARCHITECTURE</span>
+              </header>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Clean Backend Template</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Arquitectura hexagonal en capas (dominio, aplicación e infraestructura) desacoplada de frameworks y preparada para pruebas unitarias.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TypeScript · SOLID · Docker</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Código</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-lg transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary">CONTAINERS &amp; GRAPHQL</span>
+              </header>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Docker GraphQL Service</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                API GraphQL contenerizada con Docker Compose, tipado estricto en TypeScript y configuración multi-entorno lista para despliegue.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TypeScript · GraphQL · Docker</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Código</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+        <hr class="border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+      </div>
+
+      <!-- Formación y Certificaciones -->
+      <section id="formacion" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+        <div class="flex flex-col gap-gutter-sm mb-12">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-i18n="edu_eyebrow">Formación</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="edu_title">Educación y certificaciones.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch mb-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase">Formación Académica</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Ingeniería en Sistemas Informáticos y Computación</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Universidad Técnica Particular de Loja (UTPL)</p>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loja, Ecuador · Diciembre 2024</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase">Certificaciones clave</span>
+            <ul class="space-y-2.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span>Manage Kubernetes in Google Cloud — Skill Badge, Google</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span>Carrera Profesional de Analista Junior en Ciberseguridad — Cisco</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span>NestJS + Microservicios: Aplicaciones escalables — DevTalles</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5" aria-hidden="true">check_circle</span>
+                <span>Docker: Guía práctica de uso para desarrolladores — DevTalles</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Progressive disclosure for complementary courses -->
+        <div>
+          <button id="toggle-courses" type="button" aria-expanded="false" class="inline-flex items-center gap-2 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            <span>Ver formación complementaria (9 cursos)</span>
+          </button>
+          <div id="courses-panel" class="mt-gutter-md flex flex-wrap gap-gutter-xs" hidden>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OpenCode: Guía Completa</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NestJS: Guía Completa</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Node.js: De Cero a Experto</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">React: De cero a experto</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">React Native</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SQL con PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Git + GitHub</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/30 dark:border-dark-outline-variant/30 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CCNAv7: Switching, Routing &amp; Wireless</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+        <hr class="border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+      </div>
+
+      <!-- Contacto -->
+      <section id="contacto" class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+        <div class="flex flex-col gap-gutter-sm mb-8">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-i18n="contact_eyebrow">Contacto</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="contact_title">¿Construimos algo confiable?</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-i18n="contact_subtitle">
+            Si tienes una oportunidad en backend, DevOps o seguridad de la información, podemos conversar directamente.
+          </p>
+        </div>
+
+        <div class="p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Correo directo</span>
+            <span class="font-headline text-headline-sm md:text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">estrada.rj@outlook.com</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              <span id="copy-email-label">Copiar correo</span>
+            </button>
+
+            <a href="mailto:estrada.rj@outlook.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <span data-design-text-token="label-lg">Enviar correo</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 py-8">
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 Rodrigo Estrada · Loja, Ecuador</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Terminal tab switcher
+      const tabs = document.querySelectorAll('.term-tab');
+      const profilePanel = document.getElementById('term-panel-profile');
+      const securityPanel = document.getElementById('term-panel-security');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-term-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('text-light-primary', 'dark:text-dark-primary', 'border-light-primary', 'dark:border-dark-primary');
+            t.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border-transparent');
+          });
+          tab.classList.add('text-light-primary', 'dark:text-dark-primary', 'border-light-primary', 'dark:border-dark-primary');
+          tab.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border-transparent');
+
+          if (target === 'profile') {
+            profilePanel.hidden = false;
+            securityPanel.hidden = true;
+          } else {
+            profilePanel.hidden = true;
+            securityPanel.hidden = false;
+          }
+        });
+      });
+
+      // Complementary courses progressive disclosure
+      const toggleCoursesBtn = document.getElementById('toggle-courses');
+      const coursesPanel = document.getElementById('courses-panel');
+      if (toggleCoursesBtn && coursesPanel) {
+        toggleCoursesBtn.addEventListener('click', function () {
+          const isHidden = coursesPanel.hidden;
+          coursesPanel.hidden = !isHidden;
+          toggleCoursesBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Copy email button
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('estrada.rj@outlook.com').catch(function () {});
+          }
+          copyLabel.textContent = '¡Copiado!';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copiar correo';
+          }, 2000);
+        });
+      }
+
+      // ES / EN language toggle
+      const translations = {
+        es: {
+          nav_about: 'Sobre mí',
+          nav_stack: 'Stack',
+          nav_exp: 'Experiencia',
+          nav_projects: 'Proyectos',
+          nav_edu: 'Formación',
+          nav_contact: 'Contacto',
+          hero_status: 'Abierto a oportunidades · Loja, Ecuador',
+          hero_title: 'Construyendo sistemas confiables y seguros.',
+          hero_subtitle: 'Backend engineering, automatización de infraestructura y seguridad aplicada al desarrollo de software.',
+          hero_cta_projects: 'Explorar proyectos',
+          hero_cta_contact: 'Hablemos',
+          about_eyebrow: 'Perfil',
+          about_title: 'Ingeniería con mentalidad de sistemas.',
+          stack_eyebrow: 'Tecnologías',
+          stack_title: 'Stack técnico.',
+          exp_eyebrow: 'Trayectoria',
+          exp_title: 'Experiencia profesional.',
+          proj_eyebrow: 'Trabajo seleccionado',
+          proj_title: 'Proyectos destacados.',
+          proj_all: 'Ver todos en GitHub',
+          edu_eyebrow: 'Formación',
+          edu_title: 'Educación y certificaciones.',
+          contact_eyebrow: 'Contacto',
+          contact_title: '¿Construimos algo confiable?'
+        },
+        en: {
+          nav_about: 'About',
+          nav_stack: 'Stack',
+          nav_exp: 'Experience',
+          nav_projects: 'Projects',
+          nav_edu: 'Education',
+          nav_contact: 'Contact',
+          hero_status: 'Open to opportunities · Loja, Ecuador',
+          hero_title: 'Building reliable and secure systems.',
+          hero_subtitle: 'Backend engineering, infrastructure automation, and security applied to software development.',
+          hero_cta_projects: 'Explore projects',
+          hero_cta_contact: 'Let’s talk',
+          about_eyebrow: 'Profile',
+          about_title: 'Systems-minded engineering.',
+          stack_eyebrow: 'Technologies',
+          stack_title: 'Technical stack.',
+          exp_eyebrow: 'Background',
+          exp_title: 'Professional experience.',
+          proj_eyebrow: 'Selected work',
+          proj_title: 'Featured projects.',
+          proj_all: 'View all on GitHub',
+          edu_eyebrow: 'Education',
+          edu_title: 'Education & certifications.',
+          contact_eyebrow: 'Contact',
+          contact_title: 'Shall we build something reliable?'
+        }
+      };
+
+      let currentLang = 'es';
+      const langToggle = document.getElementById('lang-toggle');
+      const langEs = document.getElementById('lang-es');
+      const langEn = document.getElementById('lang-en');
+
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          currentLang = currentLang === 'es' ? 'en' : 'es';
+          const dict = translations[currentLang];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+          if (currentLang === 'es') {
+            langEs.classList.add('text-light-primary', 'dark:text-dark-primary');
+            langEn.classList.remove('text-light-primary', 'dark:text-dark-primary');
+          } else {
+            langEn.classList.add('text-light-primary', 'dark:text-dark-primary');
+            langEs.classList.remove('text-light-primary', 'dark:text-dark-primary');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
