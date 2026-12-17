@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 
 const navItems = {
   es: [
@@ -49,18 +49,25 @@ const navigationEntrance: Variants = {
       ease: [0.16, 1, 0.3, 1],
     },
   },
+  /* Movimiento reducido: estado final inmediato, sin fade ni desplazamiento. */
+  settled: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0 },
+  },
 };
 
 export function Navigation({ locale, animateOnMount = false }: NavigationProps) {
   const es = locale === "es";
   const items = es ? navItems.es : navItems.en;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.header
       data-home-entrance={animateOnMount ? true : undefined}
       variants={navigationEntrance}
       initial={animateOnMount ? "hidden" : false}
-      animate={animateOnMount ? "visible" : undefined}
+      animate={animateOnMount ? (prefersReducedMotion ? "settled" : "visible") : undefined}
       className="sticky top-0 z-40 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 bg-light-surface/95 dark:bg-dark-surface/95"
     >
       <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 
 import { TerminalCard } from "@/components/TerminalCard";
 import { profile } from "@/data/profile";
@@ -48,6 +48,8 @@ const heroEntranceContainer: Variants = {
       staggerChildren: homeEntranceTiming.stagger,
     },
   },
+  /* Movimiento reducido: estado final directo, sin orquestación. */
+  settled: {},
 };
 
 /** Elemento escalonado: únicamente opacidad y transformación (y de 16 px). */
@@ -57,6 +59,12 @@ const heroEntranceItem: Variants = {
     opacity: 1,
     y: 0,
     transition: heroEntranceSpring,
+  },
+  /* Movimiento reducido: estado final inmediato, sin fade ni desplazamiento. */
+  settled: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0 },
   },
 };
 
@@ -68,13 +76,15 @@ export function HomeHero({
   projectsLabel,
   contactLabel,
 }: HomeHeroProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="inicio" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl pt-16 pb-20 md:pt-24 md:pb-28">
       <motion.div
         className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
         variants={heroEntranceContainer}
         initial="hidden"
-        animate="visible"
+        animate={prefersReducedMotion ? "settled" : "visible"}
       >
         <div className="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
           {/* Chip de disponibilidad */}
