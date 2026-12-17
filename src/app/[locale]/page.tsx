@@ -4,10 +4,11 @@ import { Navigation } from "@/components/Navigation";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { TerminalCard } from "@/components/TerminalCard";
+import { AdditionalLearning } from "@/components/AdditionalLearning";
 import { profile } from "@/data/profile";
 import { stack } from "@/data/stack";
 import { experience } from "@/data/experience";
-import { certifications, additionalLearning } from "@/data/certifications";
+import { certifications } from "@/data/certifications";
 
 const copy = {
   es: {
@@ -29,8 +30,7 @@ const copy = {
     certificationsEyebrow: "Formación",
     certificationsTitle: "Educación y certificaciones.",
     education: "Formación académica",
-    certificates: "Certificaciones",
-    additional: "Formación complementaria",
+    certificates: "Certificaciones clave",
     blogEyebrow: "06 / NOTAS",
     blogTitle: "Ideas, aprendizajes y notas técnicas.",
     blogText: "Un espacio para compartir soluciones, experimentos, documentación y novedades sobre tecnología.",
@@ -60,8 +60,7 @@ const copy = {
     certificationsEyebrow: "Education",
     certificationsTitle: "Education & certifications.",
     education: "Education",
-    certificates: "Certifications",
-    additional: "Additional learning",
+    certificates: "Key certifications",
     blogEyebrow: "06 / NOTES",
     blogTitle: "Ideas, learnings, and technical notes.",
     blogText: "A space to share solutions, experiments, documentation, and technology updates.",
@@ -309,21 +308,41 @@ export default async function Home({
           <ProjectGrid locale={lang} />
         </section>
 
-        <section className="section shell" id="formacion">
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="formacion" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
           <SectionHeading eyebrow={t.certificationsEyebrow} title={t.certificationsTitle} />
-          <div className="learning-grid">
-            <div className="learning-panel">
-              <p className="eyebrow">{t.education}</p>
-              <h3>{profile.education.degree[lang]}</h3>
-              <p>{profile.education.institution}</p>
-              <span>{profile.education.location} · {profile.education.date[lang]}</span>
-            </div>
-            <div className="learning-panel">
-              <p className="eyebrow">{t.certificates}</p>
-              <ul className="cert-list">{certifications[lang].map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch mb-gutter-lg">
+            <article className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase">{t.education}</span>
+                <h3 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+                  {profile.education.degree[lang]}
+                </h3>
+                <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  {profile.education.institution}
+                </p>
+              </div>
+              <span className="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                {profile.education.location} · {profile.education.date[lang]}
+              </span>
+            </article>
+
+            <article className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+              <span className="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase">{t.certificates}</span>
+              <ul className="space-y-2.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                {certifications[lang].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
-          <div className="additional-learning"><p className="eyebrow">{t.additional}</p><div className="tag-list">{additionalLearning[lang].map((item) => <span className="tag" key={item}>{item}</span>)}</div></div>
+          <AdditionalLearning locale={lang} />
         </section>
 
         <section className="section blog-band" id="blog">

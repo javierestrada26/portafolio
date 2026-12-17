@@ -102,23 +102,23 @@ export function TerminalCard({ locale }: { locale: string }) {
           </p>
           <p className="pl-4">
             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">name:</span>{" "}
-            <span className="text-status-online">"Rodrigo Estrada"</span>,
+            <span className="text-status-online">&quot;Rodrigo Estrada&quot;</span>,
           </p>
           <p className="pl-4">
             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">focus:</span>{" "}
-            <span className="text-status-online">"Backend &amp; DevOps"</span>,
+            <span className="text-status-online">&quot;Backend &amp; DevOps&quot;</span>,
           </p>
           <p className="pl-4">
             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">security:</span>{" "}
-            <span className="text-status-online">"by design"</span>,
+            <span className="text-status-online">&quot;by design&quot;</span>,
           </p>
           <p className="pl-4">
             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">automation:</span>{" "}
-            <span className="text-status-online">"CI/CD &amp; Docker"</span>,
+            <span className="text-status-online">&quot;CI/CD &amp; Docker&quot;</span>,
           </p>
           <p className="pl-4">
             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">cloud:</span>{" "}
-            [<span className="text-status-online">"GCP"</span>, <span className="text-status-online">"Railway"</span>]
+            [<span className="text-status-online">&quot;GCP&quot;</span>, <span className="text-status-online">&quot;Railway&quot;</span>]
           </p>
           <p>{"};"}</p>
           <div className="pt-gutter-md mt-gutter-md border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20">
@@ -154,7 +154,7 @@ export function TerminalCard({ locale }: { locale: string }) {
           </p>
           <p className="pl-4">
             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">risk_reduction:</span>{" "}
-            <span className="text-status-online">"-95% COBIS IAM"</span>
+            <span className="text-status-online">&quot;-95% COBIS IAM&quot;</span>
           </p>
           <div className="pt-gutter-md mt-gutter-md border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20">
             <p className="text-light-on-surface-variant dark:text-dark-on-surface-variant">$ status --check</p>
