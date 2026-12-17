@@ -3,6 +3,7 @@ import { ArrowUpRight, Braces, Cloud, Code2, Github, Linkedin, ShieldCheck, Term
 import { Navigation } from "@/components/Navigation";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectGrid } from "@/components/ProjectGrid";
+import { TerminalCard } from "@/components/TerminalCard";
 import { profile } from "@/data/profile";
 import { stack } from "@/data/stack";
 import { experience } from "@/data/experience";
@@ -40,8 +41,6 @@ const copy = {
     contactText: "Si tienes una oportunidad en backend, DevOps o seguridad de la información, podemos conversar directamente.",
     email: "Enviar un correo",
     footer: "Diseñado y construido con Next.js. Desplegado para la web.",
-    terminal: "sistema",
-    terminalStatus: "operativo",
   },
   en: {
     availability: "Open to opportunities",
@@ -73,8 +72,6 @@ const copy = {
     contactText: "If you have an opportunity in backend, DevOps, or information security, we can talk directly.",
     email: "Send an email",
     footer: "Designed and built with Next.js. Deployed for the web.",
-    terminal: "system",
-    terminalStatus: "operational",
   },
 };
 
@@ -160,27 +157,7 @@ export default async function Home({
             </div>
 
             <div className="lg:col-span-5 animate-enter-delay-2">
-              {/* Terminal interactiva: se sustituye por TerminalCard en el paso 9 */}
-              <div className="terminal-window">
-                <div className="terminal-bar">
-                  <div className="window-dots"><i /><i /><i /></div>
-                  <span>{t.terminal} — profile.ts</span>
-                  <span className="terminal-live"><i /> {t.terminalStatus}</span>
-                </div>
-                <div className="terminal-body">
-                  <p><span className="syntax-muted">const</span> engineer = {"{"}</p>
-                  <p className="indent"><span className="syntax-key">focus</span>: <span className="syntax-string">{'"Backend & DevOps"'}</span>,</p>
-                  <p className="indent"><span className="syntax-key">security</span>: <span className="syntax-string">{'"by design"'}</span>,</p>
-                  <p className="indent"><span className="syntax-key">automation</span>: <span className="syntax-string">{'"CI/CD"'}</span>,</p>
-                  <p className="indent"><span className="syntax-key">cloud</span>: [<span className="syntax-string">{'"GCP"'}</span>, <span className="syntax-string">{'"Railway"'}</span>],</p>
-                  <p className="indent"><span className="syntax-key">mindset</span>: <span className="syntax-string">{'"keep learning"'}</span></p>
-                  <p>{"};"}</p>
-                  <div className="terminal-divider" />
-                  <p><span className="syntax-muted">$</span> whoami</p>
-                  <p className="terminal-output">Rodrigo Estrada<span className="cursor">_</span></p>
-                </div>
-                <div className="terminal-footer"><span><i /> TypeScript</span><span>UTF-8</span><span>LF</span></div>
-              </div>
+              <TerminalCard locale={lang} />
             </div>
           </div>
         </section>
