@@ -1,6 +1,196 @@
 @import "tailwindcss";
 
+/* La referencia es un artefacto visual independiente (usa su propio Tailwind
+   por CDN); excluirla del escaneo evita clases huérfanas en el bundle. */
+@source not "../../references";
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Tema oscuro fijo: el variant `dark` se controla por clase, como en la referencia. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================================================
+   Tokens visuales de references/code.html trasladados a la sintaxis
+   CSS-first de Tailwind v4 (`@theme`), en sustitución de la configuración
+   legacy del CDN. Tema oscuro exclusivo: la paleta light se conserva como
+   tokens porque el markup de la referencia empareja cada utilidad con su
+   variante `dark:` y el documento siempre lleva la clase `dark`.
+   ======================================================================== */
+@theme {
+  /* -- Colores ---------------------------------------------------------- */
+  --color-status-online: #34d399;
+  --color-on-status-online: #042f1e;
+
+  --color-light-primary: #004ac6;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #2563eb;
+  --color-light-on-primary-container: #eeefff;
+  --color-light-secondary: #495c95;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #acbfff;
+  --color-light-on-secondary-container: #394c84;
+  --color-light-background: #faf8ff;
+  --color-light-on-background: #191b23;
+  --color-light-surface: #faf8ff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f3f3fe;
+  --color-light-surface-container: #ededf9;
+  --color-light-surface-container-high: #e7e7f3;
+  --color-light-on-surface: #191b23;
+  --color-light-on-surface-variant: #434655;
+  --color-light-outline: #737686;
+  --color-light-outline-variant: #c3c6d7;
+
+  --color-dark-primary: #b4c5ff;
+  --color-dark-on-primary: #002a78;
+  --color-dark-primary-container: #2563eb;
+  --color-dark-on-primary-container: #eeefff;
+  --color-dark-secondary: #b4c5ff;
+  --color-dark-on-secondary: #182d63;
+  --color-dark-secondary-container: #33467e;
+  --color-dark-on-secondary-container: #a4b6f5;
+  --color-dark-background: #11131b;
+  --color-dark-on-background: #e1e2ed;
+  --color-dark-surface: #11131b;
+  --color-dark-surface-container-lowest: #0c0e16;
+  --color-dark-surface-container-low: #191b23;
+  --color-dark-surface-container: #1d1f27;
+  --color-dark-surface-container-high: #282a32;
+  --color-dark-on-surface: #e1e2ed;
+  --color-dark-on-surface-variant: #c3c6d7;
+  --color-dark-outline: #8d90a0;
+  --color-dark-outline-variant: #434655;
+
+  /* -- Tipografías (los pesos se cargan con next/font en el paso 3) ----- */
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* -- Tamaños tipográficos --------------------------------------------- */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: -1.2px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.6px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: -0.2px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 22px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 400;
+
+  /* -- Radios (DEFAULT = 8px, el de los botones de la referencia) -------- */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* -- Espaciados -------------------------------------------------------- */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 96px;
+  --spacing-page-margin: 24px;
+
+  /* -- Transiciones ------------------------------------------------------ */
+  /* Duraciones con nombre (namespace --transition-duration-*). Los delays
+     con nombre de la referencia eran todos 0ms y no se usan en el markup,
+     por lo que no se trasladan. */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-card-hover: 200ms;
+  --transition-duration-section-reveal: 500ms;
+
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-card-hover: cubic-bezier(0.2, 0, 0, 1);
+  --ease-section-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* -- Animaciones -------------------------------------------------------
+     La referencia componía `animate-enter` + `.delay-1/2/3` (animation-delay);
+     en v4 esos nombres colisionan con las utilidades numéricas `delay-*`
+     (transition-delay), por lo que cada retardo se integra como token propio
+     con el mismo resultado visual. */
+  --animate-enter: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-enter-delay-1: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  --animate-enter-delay-2: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+  --animate-enter-delay-3: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+
+  @keyframes fadeSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Accesibilidad: replica el bloque de motion-reduce de la referencia. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delay-1,
+  .animate-enter-delay-2,
+  .animate-enter-delay-3 {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
 
 :root{--bg:#070b14;--panel:#0c1321;--panel2:#101a2b;--line:#1d2a3e;--text:#edf4ff;--muted:#94a3b8;--blue:#4f8cff;--cyan:#55d6e8;--green:#6ce0a2}
 *{box-sizing:border-box}
