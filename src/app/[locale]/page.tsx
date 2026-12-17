@@ -8,7 +8,6 @@ import { profile } from "@/data/profile";
 import { stack } from "@/data/stack";
 import { experience } from "@/data/experience";
 import { certifications, additionalLearning } from "@/data/certifications";
-import { getGitHubRepos } from "@/lib/github";
 
 const copy = {
   es: {
@@ -26,7 +25,7 @@ const copy = {
     experienceTitle: "Experiencia profesional.",
     projectsEyebrow: "Trabajo seleccionado",
     projectsTitle: "Proyectos destacados.",
-    projectsDescription: "Repositorios públicos cargados desde GitHub. Los proyectos destacados se pueden ampliar manualmente.",
+    projectsAll: "Ver todos en GitHub",
     certificationsEyebrow: "Formación",
     certificationsTitle: "Educación y certificaciones.",
     education: "Formación académica",
@@ -57,7 +56,7 @@ const copy = {
     experienceTitle: "Professional experience.",
     projectsEyebrow: "Selected work",
     projectsTitle: "Featured projects.",
-    projectsDescription: "Public repositories loaded from GitHub. Featured case studies can be curated separately.",
+    projectsAll: "View all on GitHub",
     certificationsEyebrow: "Education",
     certificationsTitle: "Education & certifications.",
     education: "Education",
@@ -87,7 +86,6 @@ export default async function Home({
   const { locale } = await params;
   const lang = locale === "en" ? "en" : "es";
   const t = copy[lang];
-  const repos = await getGitHubRepos();
 
   return (
     <>
@@ -248,28 +246,67 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="section shell" id="experiencia">
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="experiencia" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
           <SectionHeading eyebrow={t.experienceEyebrow} title={t.experienceTitle} />
-          <div className="timeline">
-            {experience.map((item, index) => (
-              <article className="timeline-item" key={`${item.company}-${item.period.es}`}>
-                <div className="timeline-marker"><span>{String(index + 1).padStart(2, "0")}</span></div>
-                <div className="timeline-content">
-                  <div className="experience-top"><div><h3>{item.role[lang]}</h3><p className="company">{item.company}{item.type ? ` · ${item.type[lang]}` : ""}</p></div><span className="period">{item.period[lang]}</span></div>
-                  <p className="experience-location">{item.location}</p>
-                  <ul>{item.achievements[lang].map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>
+          <div className="flex flex-col divide-y divide-light-outline-variant/25 dark:divide-dark-outline-variant/25">
+            {experience.map((item) => (
+              <article
+                key={`${item.company}-${item.period.es}`}
+                className="py-8 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-md"
+              >
+                <div className="md:col-span-4 flex flex-col gap-1">
+                  <time className="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                    {item.period[lang]}
+                  </time>
+                  <span className="font-body text-body-sm text-light-primary dark:text-dark-primary">
+                    {item.company}
+                    {item.type ? ` · ${item.type[lang]}` : ""}
+                  </span>
+                  <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {item.location}
+                  </span>
+                </div>
+                <div className="md:col-span-8 flex flex-col gap-gutter-sm">
+                  <h3 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+                    {item.role[lang]}
+                  </h3>
+                  <ul className="space-y-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+                    {item.achievements[lang].map((achievement) => (
+                      <li key={achievement}>{achievement}</li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="section section-alt" id="proyectos">
-          <div className="shell">
-            <SectionHeading variant="split" eyebrow={t.projectsEyebrow} title={t.projectsTitle} description={t.projectsDescription} />
-            <ProjectGrid repos={repos} locale={lang} />
-            <div className="section-bottom-link"><a className="text-link" href={profile.github} target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} /></a></div>
-          </div>
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="proyectos" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+          <SectionHeading
+            variant="split"
+            eyebrow={t.projectsEyebrow}
+            title={t.projectsTitle}
+            action={
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline"
+              >
+                <span>{t.projectsAll}</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            }
+          />
+          <ProjectGrid locale={lang} />
         </section>
 
         <section className="section shell" id="formacion">
