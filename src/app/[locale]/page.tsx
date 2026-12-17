@@ -220,7 +220,7 @@ export default async function Home({
                 key={group.title}
                 className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md"
               >
-                <header className="flex items-center justify-between">
+                <header className="flex items-center justify-between md:h-6">
                   <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                     {group.title}
                   </h3>
@@ -228,10 +228,10 @@ export default async function Home({
                     {stackIcons[index]}
                   </span>
                 </header>
-                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant md:h-10">
                   {group.description[lang]}
                 </p>
-                <div className="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+                <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
                   {group.technologies.map((tech) => {
                     const Icon = stackTechnologyIcons[tech];
                     return (
