@@ -50,14 +50,6 @@ export default async function LocaleLayout({
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} dark scroll-smooth`}
     >
       <body className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
-        {/* Material Symbols Outlined no está disponible en next/font/google
-            en esta versión de Next; se carga igual que en la referencia,
-            con display=block para evitar el flash de nombres de icono. */}
-        <link
-          rel="stylesheet"
-          precedence="default"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-        />
         {children}
       </body>
     </html>

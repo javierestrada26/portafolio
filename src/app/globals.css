@@ -1,3 +1,14 @@
+@layer material-symbols;
+
+/* Material Symbols: hoja local importada dentro de una capa declarada en
+   primer lugar. Sin la capa, su `font-size: 24px` (CSS sin capa) vencería
+   siempre a utilidades como `text-[18px]` (en `@layer utilities`); con la
+   capa, las utilidades ganan y los tamaños por icono funcionan como en
+   la referencia. Un @import de URL remota no sirve aquí: el bundle final
+   antepone los @font-face de next/font y el navegador ignoraría un
+   @import a mitad de archivo; el archivo local sí se incrusta en línea. */
+@import "./material-symbols.css" layer(material-symbols);
+
 @import "tailwindcss";
 
 /* La referencia es un artefacto visual independiente (usa su propio Tailwind
