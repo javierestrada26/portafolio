@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Braces, Cloud, Code2, Github, Linkedin, Mail, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowUpRight, Braces, Cloud, Code2, Github, Linkedin, ShieldCheck, Terminal } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectGrid } from "@/components/ProjectGrid";
@@ -12,7 +12,7 @@ import { getGitHubRepos } from "@/lib/github";
 const copy = {
   es: {
     availability: "Abierto a oportunidades",
-    heroTitle: <>Construyendo sistemas<br /><span>confiables y seguros.</span></>,
+    heroTitle: "Construyendo sistemas confiables y seguros.",
     heroText: "Backend engineering, automatización de infraestructura y seguridad aplicada al desarrollo de software.",
     projects: "Explorar proyectos",
     contact: "Hablemos",
@@ -45,10 +45,10 @@ const copy = {
   },
   en: {
     availability: "Open to opportunities",
-    heroTitle: <>Building systems<br /><span>that are reliable and secure.</span></>,
+    heroTitle: "Building reliable and secure systems.",
     heroText: "Backend engineering, infrastructure automation, and security applied to software development.",
     projects: "Explore projects",
-    contact: "Let's talk",
+    contact: "Let’s talk",
     aboutEyebrow: "Profile",
     aboutTitle: "Systems-minded engineering.",
     stackEyebrow: "Technologies",
@@ -92,43 +92,97 @@ export default async function Home({
     <>
       <Navigation locale={lang} />
       <main>
-        <section className="hero shell">
-          <div className="hero-copy">
-            <div className="availability"><span className="pulse" />{t.availability}</div>
-            <p className="eyebrow">BACKEND ENGINEERING / DEVOPS / SECURITY</p>
-            <h1>{t.heroTitle}</h1>
-            <p className="hero-description">{t.heroText}</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projects">{t.projects} <ArrowUpRight size={16} /></a>
-              <a className="button button-secondary" href="#contact">{t.contact} <ArrowUpRight size={16} /></a>
+        <section id="inicio" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-7 flex flex-col items-start gap-gutter-lg animate-enter">
+              {/* Chip de disponibilidad */}
+              <span className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">
+                <span className="w-2 h-2 rounded-full bg-status-online" aria-hidden="true" />
+                <span>{t.availability} · {profile.location}</span>
+              </span>
+
+              <div className="flex flex-col gap-gutter-md">
+                {/* Etiqueta técnica fija, igual que en la referencia */}
+                <span className="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">
+                  BACKEND ENGINEERING · DEVOPS · SECURITY
+                </span>
+                <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                  {t.heroTitle}
+                </h1>
+                <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+                  {t.heroText}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a
+                  href={`/${lang}#proyectos`}
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
+                >
+                  <span>{t.projects}</span>
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+                </a>
+                <a
+                  href={`/${lang}#contacto`}
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
+                >
+                  <span>{t.contact}</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">work</span>
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+                  <span>{profile.email}</span>
+                </a>
+              </div>
             </div>
-            <div className="social-links">
-              <a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a>
-              <a href={`mailto:${profile.email}`}><Mail size={16} /> Email</a>
+
+            <div className="lg:col-span-5 animate-enter-delay-2">
+              {/* Terminal interactiva: se sustituye por TerminalCard en el paso 9 */}
+              <div className="terminal-window">
+                <div className="terminal-bar">
+                  <div className="window-dots"><i /><i /><i /></div>
+                  <span>{t.terminal} — profile.ts</span>
+                  <span className="terminal-live"><i /> {t.terminalStatus}</span>
+                </div>
+                <div className="terminal-body">
+                  <p><span className="syntax-muted">const</span> engineer = {"{"}</p>
+                  <p className="indent"><span className="syntax-key">focus</span>: <span className="syntax-string">{'"Backend & DevOps"'}</span>,</p>
+                  <p className="indent"><span className="syntax-key">security</span>: <span className="syntax-string">{'"by design"'}</span>,</p>
+                  <p className="indent"><span className="syntax-key">automation</span>: <span className="syntax-string">{'"CI/CD"'}</span>,</p>
+                  <p className="indent"><span className="syntax-key">cloud</span>: [<span className="syntax-string">{'"GCP"'}</span>, <span className="syntax-string">{'"Railway"'}</span>],</p>
+                  <p className="indent"><span className="syntax-key">mindset</span>: <span className="syntax-string">{'"keep learning"'}</span></p>
+                  <p>{"};"}</p>
+                  <div className="terminal-divider" />
+                  <p><span className="syntax-muted">$</span> whoami</p>
+                  <p className="terminal-output">Rodrigo Estrada<span className="cursor">_</span></p>
+                </div>
+                <div className="terminal-footer"><span><i /> TypeScript</span><span>UTF-8</span><span>LF</span></div>
+              </div>
             </div>
           </div>
-          <div className="terminal-window">
-            <div className="terminal-bar">
-              <div className="window-dots"><i /><i /><i /></div>
-              <span>{t.terminal} — profile.ts</span>
-              <span className="terminal-live"><i /> {t.terminalStatus}</span>
-            </div>
-            <div className="terminal-body">
-              <p><span className="syntax-muted">const</span> engineer = {"{"}</p>
-              <p className="indent"><span className="syntax-key">focus</span>: <span className="syntax-string">{'"Backend & DevOps"'}</span>,</p>
-              <p className="indent"><span className="syntax-key">security</span>: <span className="syntax-string">{'"by design"'}</span>,</p>
-              <p className="indent"><span className="syntax-key">automation</span>: <span className="syntax-string">{'"CI/CD"'}</span>,</p>
-              <p className="indent"><span className="syntax-key">cloud</span>: [<span className="syntax-string">{'"GCP"'}</span>, <span className="syntax-string">{'"Railway"'}</span>],</p>
-              <p className="indent"><span className="syntax-key">mindset</span>: <span className="syntax-string">{'"keep learning"'}</span></p>
-              <p>{"};"}</p>
-              <div className="terminal-divider" />
-              <p><span className="syntax-muted">$</span> whoami</p>
-              <p className="terminal-output">Rodrigo Estrada<span className="cursor">_</span></p>
-            </div>
-            <div className="terminal-footer"><span><i /> TypeScript</span><span>UTF-8</span><span>LF</span></div>
-          </div>
-          <a className="scroll-cue" href="#about"><ArrowDown size={15} /> SCROLL TO EXPLORE</a>
         </section>
 
         <section className="section shell" id="perfil">
