@@ -203,10 +203,10 @@ export default async function Home({
             </div>
             <div className="learning-panel">
               <p className="eyebrow">{t.certificates}</p>
-              <ul className="cert-list">{certifications.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul className="cert-list">{certifications[lang].map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
           </div>
-          <div className="additional-learning"><p className="eyebrow">{t.additional}</p><div className="tag-list">{additionalLearning.map((item) => <span className="tag" key={item}>{item}</span>)}</div></div>
+          <div className="additional-learning"><p className="eyebrow">{t.additional}</p><div className="tag-list">{additionalLearning[lang].map((item) => <span className="tag" key={item}>{item}</span>)}</div></div>
         </section>
 
         <section className="section blog-band" id="blog">
