@@ -7,6 +7,7 @@ import { AdditionalLearning } from "@/components/AdditionalLearning";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { profile } from "@/data/profile";
 import { stack } from "@/data/stack";
+import { stackTechnologyIcons } from "@/data/stackIcons";
 import { experience } from "@/data/experience";
 import { certifications } from "@/data/certifications";
 
@@ -231,14 +232,18 @@ export default async function Home({
                   {group.description[lang]}
                 </p>
                 <div className="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
-                  {group.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                  {group.technologies.map((tech) => {
+                    const Icon = stackTechnologyIcons[tech];
+                    return (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center gap-gutter-xs px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      >
+                        <Icon size={14} className="shrink-0" aria-hidden="true" />
+                        {tech}
+                      </span>
+                    );
+                  })}
                 </div>
               </article>
             ))}
