@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Braces, Cloud, Code2, Github, Linkedin, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectGrid } from "@/components/ProjectGrid";
@@ -74,6 +74,10 @@ const copy = {
     footer: "Designed and built with Next.js. Deployed for the web.",
   },
 };
+
+// Iconos Material Symbols según la referencia (principios y grupos de stack).
+const principleIcons = ["code", "cloud_sync", "verified_user", "terminal"] as const;
+const stackIcons = ["dns", "deployed_code", "shield", "database", "web", "auto_awesome"] as const;
 
 export default async function Home({
   params,
@@ -162,36 +166,85 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="section shell" id="perfil">
-          <SectionHeading eyebrow={t.aboutEyebrow} title={t.aboutTitle} />
-          <div className="about-grid">
-            <div className="about-copy">
-              <p>{profile.summary[lang]}</p>
-              <p>{profile.about[lang]}</p>
-              <div className="location-line"><span className="status-dot" /> {profile.location}</div>
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="perfil" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div className="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span className="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">
+                {t.aboutEyebrow}
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                {t.aboutTitle}
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                {profile.summary[lang]}
+              </p>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                {profile.about[lang]}
+              </p>
             </div>
-            <div className="principles-grid">
-              <div className="principle-card"><Code2 /><h3>Backend first</h3><p>APIs, services, architecture and maintainability.</p></div>
-              <div className="principle-card"><Cloud /><h3>Automation</h3><p>Containers, deployment workflows and cloud.</p></div>
-              <div className="principle-card"><ShieldCheck /><h3>Security mindset</h3><p>Access control, least privilege and traceability.</p></div>
-              <div className="principle-card"><Braces /><h3>Continuous learning</h3><p>Specifications, validation and AI-assisted workflows.</p></div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              {profile.principles.map((principle, index) => (
+                <article
+                  key={principle.title}
+                  className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm transition-colors duration-card-hover hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
+                >
+                  <header className="flex items-center justify-between gap-gutter-sm">
+                    <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                      {principle.title}
+                    </h3>
+                    <span className="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">
+                      {principleIcons[index]}
+                    </span>
+                  </header>
+                  <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {principle.description[lang]}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="section section-alt" id="stack">
-          <div className="shell">
-            <SectionHeading variant="split" eyebrow={t.stackEyebrow} title={t.stackTitle} description={t.stackDescription} />
-            <div className="stack-grid">
-              {stack.map((group, index) => (
-                <article className="stack-card" key={group.title}>
-                  <div className="stack-card-head"><span>0{index + 1}</span><Terminal size={17} /></div>
-                  <h3>{group.title}</h3>
-                  <p>{group.description[lang]}</p>
-                  <div className="tag-list">{group.technologies.map((tech) => <span className="tag" key={tech}>{tech}</span>)}</div>
-                </article>
-              ))}
-            </div>
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="stack" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+          <SectionHeading variant="split" eyebrow={t.stackEyebrow} title={t.stackTitle} description={t.stackDescription} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            {stack.map((group, index) => (
+              <article
+                key={group.title}
+                className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md"
+              >
+                <header className="flex items-center justify-between">
+                  <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                    {group.title}
+                  </h3>
+                  <span className="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">
+                    {stackIcons[index]}
+                  </span>
+                </header>
+                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  {group.description[lang]}
+                </p>
+                <div className="flex flex-wrap gap-gutter-xs mt-auto pt-gutter-xs">
+                  {group.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
