@@ -121,6 +121,7 @@ Notas de correspondencia:
 - `package-lock.json`
 - `src/data/stack.ts` (únicamente tipado; sin cambios de contenido)
 - `src/app/[locale]/page.tsx`
+- `src/components/Navigation.tsx` (ampliación de alcance aprobada por el humano durante el Paso 6: el smoke de Playwright detectó 2px de desbordamiento horizontal preexistentes de la SPEC 01 a 768px en `/es`; ajuste mínimo `gap-gutter-md lg:gap-gutter-lg` en los enlaces del nav)
 
 **Conservados sin cambios:**
 
@@ -209,6 +210,7 @@ Notas de correspondencia:
 - **Sí:** conservar las etiquetas horizontales con salto de línea.
 - **No:** lista vertical ni rejilla de dos columnas.
 - **Sí:** Playwright MCP como bloqueo obligatorio de entrega, con seis combinaciones de idioma y viewport.
+- **Sí (ampliación aprobada por el humano durante el Paso 6):** ajuste mínimo de la Navigation (`gap-gutter-md lg:gap-gutter-lg` en los enlaces) para eliminar 2px de desbordamiento horizontal preexistentes de la SPEC 01 a 768px en `/es`, detectados por el smoke general.
 - **No:** repetir la validación visual completa de la SPEC 01 ni revisar secciones no modificadas más allá del smoke general.
 
 ## Riesgos identificados
