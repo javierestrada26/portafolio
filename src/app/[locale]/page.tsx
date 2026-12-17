@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { TerminalCard } from "@/components/TerminalCard";
 import { AdditionalLearning } from "@/components/AdditionalLearning";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { profile } from "@/data/profile";
 import { stack } from "@/data/stack";
 import { experience } from "@/data/experience";
@@ -31,15 +31,15 @@ const copy = {
     certificationsTitle: "Educación y certificaciones.",
     education: "Formación académica",
     certificates: "Certificaciones clave",
-    blogEyebrow: "06 / NOTAS",
+    blogEyebrow: "Blog",
     blogTitle: "Ideas, aprendizajes y notas técnicas.",
     blogText: "Un espacio para compartir soluciones, experimentos, documentación y novedades sobre tecnología.",
     blogButton: "Visitar el blog",
     contactEyebrow: "Contacto",
     contactTitle: "¿Construimos algo confiable?",
     contactText: "Si tienes una oportunidad en backend, DevOps o seguridad de la información, podemos conversar directamente.",
-    email: "Enviar un correo",
-    footer: "Diseñado y construido con Next.js. Desplegado para la web.",
+    directEmail: "Correo directo",
+    email: "Enviar correo",
   },
   en: {
     availability: "Open to opportunities",
@@ -61,15 +61,15 @@ const copy = {
     certificationsTitle: "Education & certifications.",
     education: "Education",
     certificates: "Key certifications",
-    blogEyebrow: "06 / NOTES",
+    blogEyebrow: "Blog",
     blogTitle: "Ideas, learnings, and technical notes.",
     blogText: "A space to share solutions, experiments, documentation, and technology updates.",
     blogButton: "Visit the blog",
     contactEyebrow: "Contact",
     contactTitle: "Shall we build something reliable?",
     contactText: "If you have an opportunity in backend, DevOps, or information security, we can talk directly.",
-    email: "Send an email",
-    footer: "Designed and built with Next.js. Deployed for the web.",
+    directEmail: "Direct email",
+    email: "Send email",
   },
 };
 
@@ -345,26 +345,80 @@ export default async function Home({
           <AdditionalLearning locale={lang} />
         </section>
 
-        <section className="section blog-band" id="blog">
-          <div className="shell blog-band-inner">
-            <div><p className="eyebrow">{t.blogEyebrow}</p><h2>{t.blogTitle}</h2><p>{t.blogText}</p></div>
-            <Link className="button button-secondary" href={`/${lang}/blog`}>{t.blogButton} <ArrowUpRight size={16} /></Link>
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="blog" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
+          <SectionHeading eyebrow={t.blogEyebrow} title={t.blogTitle} />
+          <div className="p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              {t.blogText}
+            </p>
+            <Link
+              href={`/${lang}/blog`}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high"
+            >
+              <span>{t.blogButton}</span>
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+            </Link>
           </div>
         </section>
 
-        <section className="section shell contact-section" id="contacto">
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <hr className="border-light-outline-variant/20 dark:border-dark-outline-variant/20" />
+        </div>
+
+        <section id="contacto" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-20 md:py-24">
           <SectionHeading eyebrow={t.contactEyebrow} title={t.contactTitle} description={t.contactText} className="mb-8" />
-          <div className="contact-card">
-            <div><p className="eyebrow">{"LET'S CONNECT"}</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a></div>
-            <div className="contact-actions">
-              <a className="button button-primary" href={`mailto:${profile.email}`}>{t.email} <ArrowUpRight size={16} /></a>
-              <a className="icon-button" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a>
-              <a className="icon-button" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a>
+          <div className="p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">
+                {t.directEmail}
+              </span>
+              <span className="font-headline text-headline-sm md:text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+                {profile.email}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <CopyEmailButton email={profile.email} locale={lang} />
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5"
+              >
+                <span>{t.email}</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
             </div>
           </div>
         </section>
       </main>
-      <footer className="site-footer shell"><span>© {new Date().getFullYear()} Rodrigo Estrada</span><span>{t.footer}</span><a href="#top">Back to top ↑</a></footer>
+      <footer className="border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 py-8">
+        <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <span className="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            © {new Date().getFullYear()} Rodrigo Estrada · {profile.location}
+          </span>
+          <div className="flex items-center gap-gutter-lg">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+            >
+              GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
