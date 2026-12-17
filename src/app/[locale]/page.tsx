@@ -139,8 +139,8 @@ export default async function Home({
           <SectionHeading eyebrow={t.aboutEyebrow} title={t.aboutTitle} description={t.aboutDescription} />
           <div className="about-grid">
             <div className="about-copy">
-              <p>{profile.summary}</p>
-              <p>{profile.about}</p>
+              <p>{profile.summary[lang]}</p>
+              <p>{profile.about[lang]}</p>
               <div className="location-line"><span className="status-dot" /> {profile.location}</div>
             </div>
             <div className="principles-grid">
@@ -197,9 +197,9 @@ export default async function Home({
           <div className="learning-grid">
             <div className="learning-panel">
               <p className="eyebrow">{t.education}</p>
-              <h3>{profile.education.degree}</h3>
+              <h3>{profile.education.degree[lang]}</h3>
               <p>{profile.education.institution}</p>
-              <span>{profile.education.location} · {profile.education.date}</span>
+              <span>{profile.education.location} · {profile.education.date[lang]}</span>
             </div>
             <div className="learning-panel">
               <p className="eyebrow">{t.certificates}</p>
