@@ -89,9 +89,10 @@ export default async function Home({
 
   return (
     <>
-      <Navigation locale={lang} />
+      <Navigation key={lang} locale={lang} animateOnMount />
       <main>
         <HomeHero
+          key={lang}
           locale={lang}
           availability={t.availability}
           heroTitle={t.heroTitle}
