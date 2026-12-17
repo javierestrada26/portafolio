@@ -160,7 +160,7 @@ export default async function Home({
                 <article className="stack-card" key={group.title}>
                   <div className="stack-card-head"><span>0{index + 1}</span><Terminal size={17} /></div>
                   <h3>{group.title}</h3>
-                  <p>{group.description}</p>
+                  <p>{group.description[lang]}</p>
                   <div className="tag-list">{group.technologies.map((tech) => <span className="tag" key={tech}>{tech}</span>)}</div>
                 </article>
               ))}
@@ -172,12 +172,12 @@ export default async function Home({
           <SectionHeading eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDescription} />
           <div className="timeline">
             {experience.map((item, index) => (
-              <article className="timeline-item" key={`${item.company}-${item.period}`}>
+              <article className="timeline-item" key={`${item.company}-${item.period.es}`}>
                 <div className="timeline-marker"><span>{String(index + 1).padStart(2, "0")}</span></div>
                 <div className="timeline-content">
-                  <div className="experience-top"><div><h3>{item.role}</h3><p className="company">{item.company}{item.type ? ` · ${item.type}` : ""}</p></div><span className="period">{item.period}</span></div>
+                  <div className="experience-top"><div><h3>{item.role[lang]}</h3><p className="company">{item.company}{item.type ? ` · ${item.type[lang]}` : ""}</p></div><span className="period">{item.period[lang]}</span></div>
                   <p className="experience-location">{item.location}</p>
-                  <ul>{item.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>
+                  <ul>{item.achievements[lang].map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>
                 </div>
               </article>
             ))}
