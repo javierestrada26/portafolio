@@ -1,6 +1,6 @@
 # SPEC 01 — Rediseño de la home basado en la referencia
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** Ninguna
 > **Fecha:** 2026-12-16
 > **Objetivo:** Rediseñar la home bilingüe con el sistema visual de `references/code.html`, conservando el contenido acordado y validando la paridad responsive con Playwright MCP antes de la entrega.
@@ -238,44 +238,44 @@ No se introduce persistencia en `localStorage`, IndexedDB ni archivos nuevos de 
 
 ## Criterios de aceptación
 
-- [ ] `/` continúa redirigiendo a `/es`.
-- [ ] `/es` y `/en` renderizan sin errores de consola.
-- [ ] La home utiliza exclusivamente el tema oscuro.
-- [ ] Los colores y fuentes coinciden con los tokens de la referencia.
-- [ ] Wix Madefor Display se usa en títulos principales.
-- [ ] Instrument Sans se usa en cuerpo, títulos de tarjetas y etiquetas.
-- [ ] Source Code Pro se usa en textos monoespaciados.
-- [ ] La home contiene Inicio, Perfil, Stack, Experiencia, Proyectos, Formación, Blog y Contacto.
-- [ ] La navegación incluye Formación y Blog.
-- [ ] Las cinco experiencias actuales están presentes, incluida Liid-LAB.
-- [ ] El stack contiene seis tarjetas y las 41 tecnologías actuales.
-- [ ] Backend & Real-Time incluye WebSockets.
-- [ ] Los cuatro proyectos enlazan a sus repositorios reales.
-- [ ] La home no realiza solicitudes a la API de GitHub.
-- [ ] Todos los textos de interfaz y contenido cambian correctamente entre `/es` y `/en`.
-- [ ] Los nombres oficiales de tecnologías y certificaciones permanecen intactos.
-- [ ] La terminal muestra inicialmente `profile.ts`.
-- [ ] Al seleccionar `security.yml` se oculta el perfil y aparecen los controles de seguridad.
-- [ ] La formación complementaria está oculta inicialmente.
-- [ ] El desplegable muestra exactamente nueve cursos y actualiza `aria-expanded`.
-- [ ] El copiado exitoso cambia temporalmente la etiqueta a “¡Copiado!” o “Copied!”.
-- [ ] Un fallo del portapapeles muestra un error y nunca un falso éxito.
-- [ ] El correo principal utiliza `mailto:estrada.rj@outlook.com`.
-- [ ] Los enlaces externos usan las URLs reales de GitHub y LinkedIn.
-- [ ] La sección de blog de la home enlaza a la ruta localizada correspondiente.
-- [ ] `/es/blog` y `/en/blog` siguen mostrando su contenido o estado vacío.
-- [ ] Los enlaces de navegación funcionan también desde las páginas del blog.
-- [ ] Las animaciones respetan `prefers-reduced-motion`.
-- [ ] No existe desbordamiento horizontal a `390px`.
-- [ ] Las cuatro combinaciones de idioma y viewport tienen capturas de referencia y resultado.
-- [ ] Las secciones compartidas superan la comparación visual por sección.
-- [ ] Las diferencias de altura causadas por contenido adicional están documentadas.
-- [ ] Las interacciones pasan en desktop y móvil.
-- [ ] `playwright/reports/paridad.md` contiene las evidencias finales.
-- [ ] `npm run lint` termina con código cero.
-- [ ] `npx tsc --noEmit` termina con código cero.
-- [ ] `npm run build` termina con código cero.
-- [ ] No se presenta una entrega final sin validación de Playwright MCP.
+- [x] `/` continúa redirigiendo a `/es`.
+- [x] `/es` y `/en` renderizan sin errores de consola.
+- [x] La home utiliza exclusivamente el tema oscuro.
+- [x] Los colores y fuentes coinciden con los tokens de la referencia.
+- [x] Wix Madefor Display se usa en títulos principales.
+- [x] Instrument Sans se usa en cuerpo, títulos de tarjetas y etiquetas.
+- [x] Source Code Pro se usa en textos monoespaciados.
+- [x] La home contiene Inicio, Perfil, Stack, Experiencia, Proyectos, Formación, Blog y Contacto.
+- [x] La navegación incluye Formación y Blog.
+- [x] Las cinco experiencias actuales están presentes, incluida Liid-LAB.
+- [x] El stack contiene seis tarjetas y las 41 tecnologías actuales.
+- [x] Backend & Real-Time incluye WebSockets.
+- [x] Los cuatro proyectos enlazan a sus repositorios reales.
+- [x] La home no realiza solicitudes a la API de GitHub.
+- [x] Todos los textos de interfaz y contenido cambian correctamente entre `/es` y `/en`.
+- [x] Los nombres oficiales de tecnologías y certificaciones permanecen intactos.
+- [x] La terminal muestra inicialmente `profile.ts`.
+- [x] Al seleccionar `security.yml` se oculta el perfil y aparecen los controles de seguridad.
+- [x] La formación complementaria está oculta inicialmente.
+- [x] El desplegable muestra exactamente nueve cursos y actualiza `aria-expanded`.
+- [x] El copiado exitoso cambia temporalmente la etiqueta a “¡Copiado!” o “Copied!”.
+- [x] Un fallo del portapapeles muestra un error y nunca un falso éxito.
+- [x] El correo principal utiliza `mailto:estrada.rj@outlook.com`.
+- [x] Los enlaces externos usan las URLs reales de GitHub y LinkedIn.
+- [x] La sección de blog de la home enlaza a la ruta localizada correspondiente.
+- [x] `/es/blog` y `/en/blog` siguen mostrando su contenido o estado vacío.
+- [x] Los enlaces de navegación funcionan también desde las páginas del blog.
+- [x] Las animaciones respetan `prefers-reduced-motion`.
+- [x] No existe desbordamiento horizontal a `390px`.
+- [x] Las cuatro combinaciones de idioma y viewport tienen capturas de referencia y resultado.
+- [x] Las secciones compartidas superan la comparación visual por sección.
+- [x] Las diferencias de altura causadas por contenido adicional están documentadas.
+- [x] Las interacciones pasan en desktop y móvil.
+- [x] `playwright/reports/paridad.md` contiene las evidencias finales.
+- [x] `npm run lint` termina con código cero.
+- [x] `npx tsc --noEmit` termina con código cero.
+- [x] `npm run build` termina con código cero.
+- [x] No se presenta una entrega final sin validación de Playwright MCP.
 
 ## Decisiones tomadas y descartadas
 

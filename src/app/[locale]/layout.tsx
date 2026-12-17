@@ -1,6 +1,28 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Instrument_Sans, Source_Code_Pro, Wix_Madefor_Display } from "next/font/google";
 import "../globals.css";
+
+const displayFont = Wix_Madefor_Display({
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-wix-madefor-display",
+});
+
+const bodyFont = Instrument_Sans({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-instrument-sans",
+});
+
+const monoFont = Source_Code_Pro({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-source-code-pro",
+});
 
 export const metadata: Metadata = {
   title: "Rodrigo Estrada | Backend · DevOps · Security",
@@ -23,8 +45,13 @@ export default async function LocaleLayout({
   if (!["es", "en"].includes(locale)) notFound();
 
   return (
-    <html lang={locale}>
-      <body>{children}</body>
+    <html
+      lang={locale}
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} dark scroll-smooth`}
+    >
+      <body className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+        {children}
+      </body>
     </html>
   );
 }
