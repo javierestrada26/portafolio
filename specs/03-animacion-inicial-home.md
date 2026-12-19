@@ -1,6 +1,6 @@
 # SPEC 03 — Animación inicial de la home con Motion
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-17
 > **Objetivo:** Añadir una entrada escalonada con Motion para la navegación y el hero bilingüe, inspirada en OSS Hero y validada con Playwright MCP, con movimiento reducido y fallback sin JavaScript.
@@ -187,34 +187,34 @@ Los elementos animados llevarán `data-home-entrance` para que las reglas de acc
 
 ## Criterios de aceptación
 
-- [ ] `motion` figura en `package.json` y su versión queda fijada en `package-lock.json`.
-- [ ] La home utiliza APIs de `motion/react` para la entrada de navegación y hero.
-- [ ] `/es` y `/en` conservan los textos, enlaces y estructura visual final anteriores.
-- [ ] La animación de navegación solo se activa en la home.
-- [ ] La secuencia comienza con la navegación y el hero entra de forma solapada aproximadamente 100 ms después.
-- [ ] El orden del hero es chip, etiqueta técnica, titular, descripción, CTAs, sociales y terminal.
-- [ ] La configuración utiliza pasos de 70 ms y desplazamientos verticales entre 12 y 16 px.
-- [ ] El resorte no presenta un rebote visual evidente.
-- [ ] Todos los elementos están asentados antes de 1,5 segundos en las seis combinaciones validadas.
-- [ ] La animación solo modifica opacidad y transformaciones, sin animar propiedades de layout.
-- [ ] No existe desplazamiento de layout al comparar el estado final normal con reduced motion; la tolerancia máxima es 1 px.
-- [ ] La entrada se reproduce de nuevo al recargar, cambiar de idioma y volver desde el blog.
-- [ ] `key={lang}` garantiza el remontaje de navegación y hero al cambiar entre español e inglés.
-- [ ] `/es/blog` y `/en/blog` conservan la navegación sin animación inicial.
-- [ ] Con `prefers-reduced-motion: reduce`, todos los elementos son visibles desde el primer estado capturado y no ejecutan desplazamientos ni escalonado.
-- [ ] Con JavaScript deshabilitado, navegación y hero son visibles inmediatamente.
-- [ ] Con recursos JavaScript bloqueados, el fallback deja navegación y hero visibles en un máximo de 2,2 segundos.
-- [ ] La navegación conserva su comportamiento sticky después de incorporar Motion.
-- [ ] Las pestañas de la terminal, CTAs y enlaces continúan operativos.
-- [ ] Las clases `animate-enter` y `animate-enter-delay-2` ya no controlan el hero.
-- [ ] No existe desbordamiento horizontal a `390×844` en español ni inglés.
-- [ ] No aparecen errores de consola en las combinaciones validadas.
-- [ ] Existen capturas de inicio, estado intermedio y final en desktop y móvil, más el estado final de las seis combinaciones.
-- [ ] `playwright/reports/animacion-inicial-home.md` contiene las mediciones y evidencias finales.
-- [ ] `npm run lint` termina con código cero.
-- [ ] `npx tsc --noEmit` termina con código cero.
-- [ ] `npm run build` termina con código cero.
-- [ ] No se presenta una entrega final sin validación de Playwright MCP.
+- [x] `motion` figura en `package.json` y su versión queda fijada en `package-lock.json`.
+- [x] La home utiliza APIs de `motion/react` para la entrada de navegación y hero.
+- [x] `/es` y `/en` conservan los textos, enlaces y estructura visual final anteriores.
+- [x] La animación de navegación solo se activa en la home.
+- [x] La secuencia comienza con la navegación y el hero entra de forma solapada aproximadamente 100 ms después.
+- [x] El orden del hero es chip, etiqueta técnica, titular, descripción, CTAs, sociales y terminal.
+- [x] La configuración utiliza pasos de 70 ms y desplazamientos verticales entre 12 y 16 px.
+- [x] El resorte no presenta un rebote visual evidente.
+- [x] Todos los elementos están asentados antes de 1,5 segundos en las seis combinaciones validadas.
+- [x] La animación solo modifica opacidad y transformaciones, sin animar propiedades de layout.
+- [x] No existe desplazamiento de layout al comparar el estado final normal con reduced motion; la tolerancia máxima es 1 px.
+- [x] La entrada se reproduce de nuevo al recargar, cambiar de idioma y volver desde el blog.
+- [x] `key={lang}` garantiza el remontaje de navegación y hero al cambiar entre español e inglés.
+- [x] `/es/blog` y `/en/blog` conservan la navegación sin animación inicial.
+- [x] Con `prefers-reduced-motion: reduce`, todos los elementos son visibles desde el primer estado capturado y no ejecutan desplazamientos ni escalonado.
+- [x] Con JavaScript deshabilitado, navegación y hero son visibles inmediatamente.
+- [x] Con recursos JavaScript bloqueados, el fallback deja navegación y hero visibles en un máximo de 2,2 segundos.
+- [x] La navegación conserva su comportamiento sticky después de incorporar Motion.
+- [x] Las pestañas de la terminal, CTAs y enlaces continúan operativos.
+- [x] Las clases `animate-enter` y `animate-enter-delay-2` ya no controlan el hero.
+- [x] No existe desbordamiento horizontal a `390×844` en español ni inglés.
+- [x] No aparecen errores de consola en las combinaciones validadas.
+- [x] Existen capturas de inicio, estado intermedio y final en desktop y móvil, más el estado final de las seis combinaciones.
+- [x] `playwright/reports/animacion-inicial-home.md` contiene las mediciones y evidencias finales.
+- [x] `npm run lint` termina con código cero.
+- [x] `npx tsc --noEmit` termina con código cero.
+- [x] `npm run build` termina con código cero.
+- [x] No se presenta una entrega final sin validación de Playwright MCP.
 
 ## Decisiones tomadas y descartadas
 
