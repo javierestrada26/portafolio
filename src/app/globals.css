@@ -161,27 +161,6 @@
   --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
   --ease-card-hover: cubic-bezier(0.2, 0, 0, 1);
   --ease-section-reveal: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* -- Animaciones -------------------------------------------------------
-     La referencia componía `animate-enter` + `.delay-1/2/3` (animation-delay);
-     en v4 esos nombres colisionan con las utilidades numéricas `delay-*`
-     (transition-delay), por lo que cada retardo se integra como token propio
-     con el mismo resultado visual. */
-  --animate-enter: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-enter-delay-1: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
-  --animate-enter-delay-2: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
-  --animate-enter-delay-3: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
-
-  @keyframes fadeSlideUp {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 }
 
 /* Tipografías conectadas a las variables de next/font. Con `inline`, la
@@ -218,16 +197,52 @@
   -webkit-font-feature-settings: "liga";
 }
 
-/* Accesibilidad: replica el bloque de motion-reduce de la referencia. */
+/* Accesibilidad: movimiento reducido (bloque de la referencia + SPEC 03). */
 @media (prefers-reduced-motion: reduce) {
-  .animate-enter,
-  .animate-enter-delay-1,
-  .animate-enter-delay-2,
-  .animate-enter-delay-3 {
+  /* Entrada de la home: estado final desde el primer render, incluso
+     antes de la hidratación, sin fade ni desplazamiento. */
+  [data-home-entrance] {
+    opacity: 1 !important;
+    transform: none !important;
     animation: none !important;
   }
   * {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================================================
+   Fallbacks de la entrada de la home (SPEC 03). Los elementos con
+   [data-home-entrance] solo se ocultan mediante estilos inline de
+   Motion; estas reglas garantizan un estado visible cuando JavaScript
+   está deshabilitado o sus recursos no llegan a hidratar la página.
+   ======================================================================== */
+
+/* Seguro de hidratación: si los recursos de JavaScript no cargan o no
+   llegan a hidratar la página, fuerza el estado final a los 2 s
+   (`hydrationFallbackDelay` en `HomeHero.tsx`) con una animación de
+   duración cero. La secuencia normal asienta antes (~1 s), por lo que
+   nunca interfiere; durante el retardo no aplica estilos porque no usa
+   fill-mode backwards. */
+@keyframes homeEntranceSettled {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-home-entrance] {
+  animation: homeEntranceSettled 0s linear 2s forwards;
+}
+
+/* JavaScript deshabilitado: el contenido no debió ocultarse nunca; se
+   fuerza el estado final inmediato. Los navegadores sin soporte de la
+   media query `scripting` quedan cubiertos por el seguro de 2 s. */
+@media (scripting: none) {
+  [data-home-entrance] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }
 

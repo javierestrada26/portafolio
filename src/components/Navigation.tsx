@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 
 const navItems = {
   es: [
@@ -21,12 +24,52 @@ const navItems = {
   ],
 } as const;
 
-export function Navigation({ locale }: { locale: string }) {
+type NavigationProps = {
+  locale: string;
+  animateOnMount?: boolean;
+};
+
+/**
+ * Parámetros de la coreografía de entrada de la navegación (SPEC 03).
+ * Entrada breve de 300 ms que arranca antes que el hero; el hero se
+ * solapa ~100 ms después (`heroDelay` en `HomeHero.tsx`).
+ */
+const homeEntranceTiming = {
+  navigationDuration: 0.3,
+} as const;
+
+/** Cabecera: únicamente opacidad y desplazamiento vertical (12 px). */
+const navigationEntrance: Variants = {
+  hidden: { opacity: 0, y: -12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: homeEntranceTiming.navigationDuration,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+  /* Movimiento reducido: estado final inmediato, sin fade ni desplazamiento. */
+  settled: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0 },
+  },
+};
+
+export function Navigation({ locale, animateOnMount = false }: NavigationProps) {
   const es = locale === "es";
   const items = es ? navItems.es : navItems.en;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 bg-light-surface/95 dark:bg-dark-surface/95">
+    <motion.header
+      data-home-entrance={animateOnMount ? true : undefined}
+      variants={navigationEntrance}
+      initial={animateOnMount ? "hidden" : false}
+      animate={animateOnMount ? (prefersReducedMotion ? "settled" : "visible") : undefined}
+      className="sticky top-0 z-40 border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 bg-light-surface/95 dark:bg-dark-surface/95"
+    >
       <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
         <Link
           href={`/${locale}`}
@@ -81,6 +124,6 @@ export function Navigation({ locale }: { locale: string }) {
           </Link>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }
