@@ -13,6 +13,8 @@ type HomeHeroProps = {
   heroText: string;
   projectsLabel: string;
   contactLabel: string;
+  cvLabel: string;
+  cvUrl?: string;
 };
 
 /**
