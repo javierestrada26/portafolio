@@ -149,10 +149,10 @@ export function HomeHero({
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
+                className="group inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
               >
                 <span>{cvLabel}</span>
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span className="material-symbols-outlined text-[18px] transition-transform duration-state-change ease-state-change motion-safe:group-hover:translate-y-1 motion-safe:group-focus-visible:translate-y-1" aria-hidden="true">download</span>
               </a>
             ) : null}
           </motion.div>
