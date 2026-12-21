@@ -79,7 +79,7 @@ export function Navigation({ locale, animateOnMount = false }: NavigationProps) 
             RE
           </span>
           <span className="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tracking-wider">
-            RODRIGO.DEV
+            RJESTRADA.DEV
           </span>
         </Link>
 

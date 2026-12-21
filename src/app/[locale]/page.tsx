@@ -15,7 +15,7 @@ const copy = {
   es: {
     availability: "Abierto a oportunidades",
     heroTitle: "Construyendo sistemas confiables y seguros.",
-    heroText: "Backend engineering, automatización de infraestructura y seguridad aplicada al desarrollo de software.",
+    heroText: "Desarrollo APIs y microservicios con Node.js, NestJS y TypeScript, los empaqueto con Docker y automatizo su entrega con CI/CD.",
     projects: "Explorar proyectos",
     contact: "Hablemos",
     aboutEyebrow: "Perfil",
