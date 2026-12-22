@@ -18,6 +18,7 @@ const copy = {
     heroText: "Desarrollo APIs y microservicios con Node.js, NestJS y TypeScript, los empaqueto con Docker y automatizo su entrega con CI/CD.",
     projects: "Explorar proyectos",
     contact: "Hablemos",
+    cv: "Descargar CV",
     aboutEyebrow: "Perfil",
     aboutTitle: "Ingeniería con mentalidad de sistemas.",
     stackEyebrow: "Tecnologías",
@@ -48,6 +49,7 @@ const copy = {
     heroText: "Backend engineering, infrastructure automation, and security applied to software development.",
     projects: "Explore projects",
     contact: "Let’s talk",
+    cv: "Download CV",
     aboutEyebrow: "Profile",
     aboutTitle: "Systems-minded engineering.",
     stackEyebrow: "Technologies",
@@ -87,6 +89,11 @@ export default async function Home({
   const lang = locale === "en" ? "en" : "es";
   const t = copy[lang];
 
+  // URL pública del CV según el idioma activo (SPEC 04).
+  // Ausente o vacía => el CTA de ese idioma se omite; nunca cae al otro idioma.
+  const rawCvUrl = lang === "en" ? process.env.NEXT_PUBLIC_CV_EN_URL : process.env.NEXT_PUBLIC_CV_ES_URL;
+  const cvUrl = rawCvUrl?.trim() ? rawCvUrl : undefined;
+
   return (
     <>
       <Navigation key={lang} locale={lang} animateOnMount />
@@ -99,6 +106,8 @@ export default async function Home({
           heroText={t.heroText}
           projectsLabel={t.projects}
           contactLabel={t.contact}
+          cvLabel={t.cv}
+          cvUrl={cvUrl}
         />
 
         <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
