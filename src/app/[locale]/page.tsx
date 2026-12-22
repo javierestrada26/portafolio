@@ -123,23 +123,22 @@ export default async function Home({
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
                 {t.aboutTitle}
               </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                {profile.summary[lang]}
-              </p>
-              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                {profile.about[lang]}
-              </p>
+              {profile.about.map((paragraph) => (
+                <p key={paragraph[lang]} className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {paragraph[lang]}
+                </p>
+              ))}
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
               {profile.principles.map((principle, index) => (
                 <article
-                  key={principle.title}
+                  key={principle.title[lang]}
                   className="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm transition-colors duration-card-hover hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
                 >
                   <header className="flex items-center justify-between gap-gutter-sm">
                     <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
-                      {principle.title}
+                      {principle.title[lang]}
                     </h3>
                     <span className="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">
                       {principleIcons[index]}

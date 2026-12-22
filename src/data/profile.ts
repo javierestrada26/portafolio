@@ -10,41 +10,59 @@ export const profile = {
   github: "https://github.com/javierestrada26",
   githubUsername: "javierestrada26",
   linkedin: "https://linkedin.com/in/rjestradaa",
-  summary: {
-    es: "Ingeniero en Sistemas con base en seguridad de la información y desarrollo backend, orientado a DevOps. Construyo APIs y soluciones con JavaScript/TypeScript, trabajo con contenedores y automatización CI/CD, y aplico controles de seguridad como RBAC, OAuth 2.0 y JWT.",
-    en: "Systems Engineer with a background in information security and backend development, oriented toward DevOps. I build APIs and solutions with JavaScript/TypeScript, work with containers and CI/CD automation, and apply security controls like RBAC, OAuth 2.0, and JWT.",
-  } satisfies LocalizedText,
-  about: {
-    es: "Me interesa construir software mantenible y sistemas confiables, conectar el desarrollo con la operación y aplicar seguridad desde el diseño. También exploro AI-Assisted Development y Spec-Driven Development con OpenCode, revisando y validando el código antes de integrarlo.",
-    en: "I am interested in building maintainable software and reliable systems, connecting development with operations, and applying security by design. I also explore AI-Assisted Development and Spec-Driven Development with OpenCode, reviewing and validating code before integrating it.",
-  } satisfies LocalizedText,
+  about: [
+    {
+      es: "Soy Ingeniero en Sistemas por la UTPL. Diseño y desarrollo aplicaciones completas, desde la arquitectura y el modelo de datos hasta el despliegue, pensando en que sean eficientes, escalables y fáciles de mantener.",
+      en: "I am a Systems Engineering graduate from UTPL. I design and develop applications end to end, from architecture and data modeling to deployment, with a focus on efficiency, scalability, and maintainability.",
+    } satisfies LocalizedText,
+    {
+      es: "Trabajo con backend, web y móvil usando TypeScript, NestJS, React y React Native, con Clean Architecture y microservicios cuando el problema lo justifica.",
+      en: "I work on backend, web, and mobile development using TypeScript, NestJS, React, and React Native, with Clean Architecture and microservices when the problem calls for them.",
+    } satisfies LocalizedText,
+    {
+      es: "Tengo conocimientos en seguridad de la información y los aplico desde el diseño: control de accesos, mínimo privilegio y trazabilidad.",
+      en: "I apply my knowledge of information security from the design stage: access control, least privilege, and traceability.",
+    } satisfies LocalizedText,
+  ],
   principles: [
     {
-      title: "Backend first",
+      title: {
+        es: "Backend primero",
+        en: "Backend first",
+      } satisfies LocalizedText,
       description: {
-        es: "APIs, servicios desacoplados, arquitectura limpia y mantenibilidad.",
-        en: "APIs, decoupled services, clean architecture, and maintainability.",
+        es: "APIs REST y microservicios con NestJS, aplicando Clean Architecture.",
+        en: "REST APIs and microservices with NestJS, applying Clean Architecture.",
       } satisfies LocalizedText,
     },
     {
-      title: "Automation",
+      title: {
+        es: "Automatización",
+        en: "Automation",
+      } satisfies LocalizedText,
       description: {
-        es: "Contenedores, flujos CI/CD y despliegues reproducibles en la nube.",
-        en: "Containers, CI/CD workflows, and reproducible cloud deployments.",
+        es: "Contenedores, pipelines CI/CD y despliegues reproducibles en la nube.",
+        en: "Containers, CI/CD pipelines, and reproducible cloud deployments.",
       } satisfies LocalizedText,
     },
     {
-      title: "Security mindset",
+      title: {
+        es: "Seguridad desde el diseño",
+        en: "Security by design",
+      } satisfies LocalizedText,
       description: {
-        es: "Control de acceso, mínimo privilegio y trazabilidad end-to-end.",
-        en: "Access control, least privilege, and end-to-end traceability.",
+        es: "Control de acceso, mínimo privilegio y trazabilidad de accesos.",
+        en: "Access control, least privilege, and access traceability.",
       } satisfies LocalizedText,
     },
     {
-      title: "Continuous learning",
+      title: {
+        es: "Desarrollo con IA",
+        en: "AI-assisted development",
+      } satisfies LocalizedText,
       description: {
-        es: "Especificaciones técnicas, validación continua y flujos asistidos por IA.",
-        en: "Technical specifications, continuous validation, and AI-assisted workflows.",
+        es: "Especificaciones técnicas, OpenCode y revisión del código antes de integrarlo",
+        en: "Technical specifications, OpenCode, and code review before integration",
       } satisfies LocalizedText,
     },
   ],
