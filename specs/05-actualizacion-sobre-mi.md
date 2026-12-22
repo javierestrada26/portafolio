@@ -1,6 +1,6 @@
 # SPEC 05 — Actualización bilingüe de la sección Sobre mí
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-22
 > **Objetivo:** Actualizar el contenido bilingüe de la sección Sobre mí con tres párrafos profesionales y cuatro tarjetas nuevas, conservando su diseño y validando el resultado con Playwright MCP antes de la entrega.
@@ -123,26 +123,26 @@ Cada elemento de `profile.principles` tendrá tanto `title` como `description` e
 
 ## Criterios de aceptación
 
-- [ ] `/es` conserva «Perfil» y «Ingeniería con mentalidad de sistemas.».
-- [ ] `/en` conserva «Profile» y «Systems-minded engineering.».
-- [ ] La sección muestra exactamente tres párrafos principales.
-- [ ] Los párrafos españoles coinciden con el texto proporcionado.
-- [ ] Los párrafos ingleses transmiten el mismo contenido.
-- [ ] Los dos párrafos antiguos ya no aparecen.
-- [ ] `/es` muestra «Backend primero», «Automatización», «Seguridad desde el diseño» y «Desarrollo con IA», en ese orden.
-- [ ] `/en` muestra «Backend first», «Automation», «Security by design» y «AI-assisted development», en ese orden.
-- [ ] Las cuatro descripciones corresponden al contenido acordado.
-- [ ] Se conservan los cuatro iconos actuales.
-- [ ] No cambian el grid, estilos, espaciados ni comportamiento responsive.
-- [ ] Las demás secciones de la home permanecen sin cambios funcionales o visuales.
-- [ ] Los seis escenarios de idioma y viewport no presentan desbordamiento horizontal.
-- [ ] No aparecen errores de consola en los seis escenarios.
-- [ ] Existen capturas de `/es` y `/en` en desktop, tablet y móvil.
-- [ ] Todas las evidencias están dentro de `playwright/`.
-- [ ] `npm run lint` termina con código cero.
-- [ ] `npx tsc --noEmit` termina con código cero.
-- [ ] `npm run build` termina con código cero.
-- [ ] No se realiza la entrega final sin completar la validación de Playwright MCP.
+- [x] `/es` conserva «Perfil» y «Ingeniería con mentalidad de sistemas.».
+- [x] `/en` conserva «Profile» y «Systems-minded engineering.».
+- [x] La sección muestra exactamente tres párrafos principales.
+- [x] Los párrafos españoles coinciden con el texto proporcionado.
+- [x] Los párrafos ingleses transmiten el mismo contenido.
+- [x] Los dos párrafos antiguos ya no aparecen.
+- [x] `/es` muestra «Backend primero», «Automatización», «Seguridad desde el diseño» y «Desarrollo con IA», en ese orden.
+- [x] `/en` muestra «Backend first», «Automation», «Security by design» y «AI-assisted development», en ese orden.
+- [x] Las cuatro descripciones corresponden al contenido acordado.
+- [x] Se conservan los cuatro iconos actuales.
+- [x] No cambian el grid, estilos, espaciados ni comportamiento responsive.
+- [x] Las demás secciones de la home permanecen sin cambios funcionales o visuales.
+- [x] Los seis escenarios de idioma y viewport no presentan desbordamiento horizontal.
+- [x] No aparecen errores de consola en los seis escenarios.
+- [x] Existen capturas de `/es` y `/en` en desktop, tablet y móvil.
+- [x] Todas las evidencias están dentro de `playwright/`.
+- [x] `npm run lint` termina con código cero.
+- [x] `npx tsc --noEmit` termina con código cero.
+- [x] `npm run build` termina con código cero.
+- [x] No se realiza la entrega final sin completar la validación de Playwright MCP.
 
 ## Decisiones tomadas y descartadas
 
