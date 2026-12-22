@@ -22,42 +22,28 @@ export const projects: FeaturedProject[] = [
   },
   {
     category: {
-      es: "AUTOMATION & WEBHOOKS",
-      en: "AUTOMATION & WEBHOOKS",
+      es: "MICROSERVICES & CLOUD",
+      en: "MICROSERVICES & CLOUD",
     },
-    title: "GitHub Webhooks + Discord",
+    title: "Products Launcher",
     description: {
-      es: "Integración orientada a eventos con verificación criptográfica de firmas HMAC y alertas en tiempo real hacia canales de Discord.",
-      en: "Event-driven integration with cryptographic HMAC signature verification and real-time alerts to Discord channels.",
+      es: "Orquestador de una plataforma de comercio electrónico con cinco microservicios NestJS, comunicación mediante NATS, Docker Compose y despliegue en AWS EKS con Helm.",
+      en: "Orchestrator for an e-commerce platform with five NestJS microservices, NATS communication, Docker Compose, and deployment to AWS EKS using Helm.",
     },
-    technologies: "TypeScript · Express · Webhooks",
-    repositoryUrl: "https://github.com/javierestrada26/github-webhooks",
-    stars: 1,
+    technologies: "NestJS · NATS · Docker · AWS",
+    repositoryUrl: "https://github.com/Nest-Microservices-JE/products-launcher",
   },
   {
     category: {
-      es: "CLEAN ARCHITECTURE",
-      en: "CLEAN ARCHITECTURE",
+      es: "MOBILE & LOCAL-FIRST",
+      en: "MOBILE & LOCAL-FIRST",
     },
-    title: "Clean Backend Template",
+    title: "Mis Garantías",
     description: {
-      es: "Arquitectura hexagonal en capas (dominio, aplicación e infraestructura) desacoplada de frameworks y preparada para pruebas unitarias.",
-      en: "Layered hexagonal architecture (domain, application, and infrastructure) decoupled from frameworks and ready for unit testing.",
+      es: "Aplicación multiplataforma para registrar compras, controlar garantías, guardar recibos y programar avisos, con persistencia local, OCR y respaldos sin depender de servidores.",
+      en: "Cross-platform app for recording purchases, tracking warranties, storing receipts, and scheduling reminders, with local persistence, OCR, and backups without relying on servers.",
     },
-    technologies: "TypeScript · SOLID · Docker",
-    repositoryUrl: "https://github.com/javierestrada26/clean-backend",
-  },
-  {
-    category: {
-      es: "CONTAINERS & GRAPHQL",
-      en: "CONTAINERS & GRAPHQL",
-    },
-    title: "Docker GraphQL Service",
-    description: {
-      es: "API GraphQL contenerizada con Docker Compose, tipado estricto en TypeScript y configuración multi-entorno lista para despliegue.",
-      en: "Containerized GraphQL API with Docker Compose, strict TypeScript typing, and multi-environment configuration ready for deployment.",
-    },
-    technologies: "TypeScript · GraphQL · Docker",
-    repositoryUrl: "https://github.com/javierestrada26/docker-graphql",
+    technologies: "React Native · Expo · SQLite",
+    repositoryUrl: "https://github.com/javierestrada26/-guarantees-app",
   },
 ];
