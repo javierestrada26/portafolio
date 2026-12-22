@@ -35,6 +35,7 @@ const stackGroups = [
       "GitHub Actions",
       "Railway",
       "Render",
+      "AWS",
       "Google Cloud",
     ],
   },
@@ -86,7 +87,7 @@ const stackGroups = [
   },
 ] as const;
 
-// Unión de los 41 nombres actuales del stack, derivada de los datos.
+// Unión de los 42 nombres actuales del stack, derivada de los datos.
 export type StackTechnologyName = (typeof stackGroups)[number]["technologies"][number];
 
 export type StackGroup = {

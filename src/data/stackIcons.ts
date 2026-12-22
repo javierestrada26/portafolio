@@ -26,6 +26,7 @@ import {
   SiRender,
   SiTypescript,
 } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 import {
   ArrowLeftRight,
   Blocks,
@@ -52,6 +53,8 @@ import type { StackTechnologyName } from "./stack";
  * tecnología al stack sin registrar su icono aquí, `npx tsc --noEmit` falla.
  *
  * - Logotipos de marca: set Simple Icons de `react-icons/si`.
+ * - Excepción AWS: Font Awesome (`react-icons/fa`); Simple Icons retiró
+ *   los logos de Amazon/AWS por no confirmarse el permiso legal.
  * - Conceptos sin logotipo propio: `lucide-react`.
  */
 export const stackTechnologyIcons: Record<StackTechnologyName, IconType> = {
@@ -74,6 +77,7 @@ export const stackTechnologyIcons: Record<StackTechnologyName, IconType> = {
   "GitHub Actions": SiGithubactions,
   Railway: SiRailway,
   Render: SiRender,
+  AWS: FaAws,
   "Google Cloud": SiGooglecloud,
   // Security & DevSecOps
   RBAC: ShieldCheck,
