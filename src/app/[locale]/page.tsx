@@ -123,12 +123,11 @@ export default async function Home({
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
                 {t.aboutTitle}
               </h2>
-              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                {profile.summary[lang]}
-              </p>
-              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                {profile.about[lang]}
-              </p>
+              {profile.about.map((paragraph) => (
+                <p key={paragraph[lang]} className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {paragraph[lang]}
+                </p>
+              ))}
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
