@@ -26,31 +26,43 @@ export const profile = {
   ],
   principles: [
     {
-      title: "Backend first",
+      title: {
+        es: "Backend primero",
+        en: "Backend first",
+      } satisfies LocalizedText,
       description: {
-        es: "APIs, servicios desacoplados, arquitectura limpia y mantenibilidad.",
-        en: "APIs, decoupled services, clean architecture, and maintainability.",
+        es: "APIs REST y microservicios con NestJS, aplicando Clean Architecture.",
+        en: "REST APIs and microservices with NestJS, applying Clean Architecture.",
       } satisfies LocalizedText,
     },
     {
-      title: "Automation",
+      title: {
+        es: "Automatización",
+        en: "Automation",
+      } satisfies LocalizedText,
       description: {
-        es: "Contenedores, flujos CI/CD y despliegues reproducibles en la nube.",
-        en: "Containers, CI/CD workflows, and reproducible cloud deployments.",
+        es: "Contenedores, pipelines CI/CD y despliegues reproducibles en la nube.",
+        en: "Containers, CI/CD pipelines, and reproducible cloud deployments.",
       } satisfies LocalizedText,
     },
     {
-      title: "Security mindset",
+      title: {
+        es: "Seguridad desde el diseño",
+        en: "Security by design",
+      } satisfies LocalizedText,
       description: {
-        es: "Control de acceso, mínimo privilegio y trazabilidad end-to-end.",
-        en: "Access control, least privilege, and end-to-end traceability.",
+        es: "Control de acceso, mínimo privilegio y trazabilidad de accesos.",
+        en: "Access control, least privilege, and access traceability.",
       } satisfies LocalizedText,
     },
     {
-      title: "Continuous learning",
+      title: {
+        es: "Desarrollo con IA",
+        en: "AI-assisted development",
+      } satisfies LocalizedText,
       description: {
-        es: "Especificaciones técnicas, validación continua y flujos asistidos por IA.",
-        en: "Technical specifications, continuous validation, and AI-assisted workflows.",
+        es: "Especificaciones técnicas, OpenCode y revisión del código antes de integrarlo",
+        en: "Technical specifications, OpenCode, and code review before integration",
       } satisfies LocalizedText,
     },
   ],
