@@ -1,6 +1,6 @@
 # SPEC 04 — Botón bilingüe de CV con Google Drive
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 03
 > **Fecha:** 2026-12-21
 > **Objetivo:** Añadir al hero un tercer CTA bilingüe y animado que abra en Google Drive el CV correspondiente al idioma activo, validando la implementación con Playwright MCP antes de la entrega.
@@ -153,29 +153,29 @@ Las URLs reales se configurarán localmente en `.env.local`; sus valores no se i
 
 ## Criterios de aceptación
 
-- [ ] `/es` muestra «Descargar CV» como tercer CTA.
-- [ ] `/en` muestra «Download CV» como tercer CTA.
-- [ ] Cada idioma abre su propio PDF de Google Drive.
-- [ ] El visor se abre en una pestaña nueva con `noopener noreferrer`.
-- [ ] Ambos visores reales cargan un PDF públicamente accesible.
-- [ ] La pestaña de la home permanece abierta después de pulsar el CTA.
-- [ ] Las dos variables están documentadas en `.env.example`.
-- [ ] Si falta la URL española, se oculta el botón en `/es` sin ocultarlo en `/en` cuando este sí está configurado.
-- [ ] Si falta la URL inglesa, se oculta el botón en `/en` sin ocultarlo en `/es` cuando este sí está configurado.
-- [ ] Si faltan ambas URLs, no aparece ningún CTA vacío o deshabilitado.
-- [ ] El botón utiliza el estilo secundario delineado.
-- [ ] El icono es decorativo y tiene `aria-hidden="true"`.
-- [ ] Hover y foco visible elevan sutilmente el botón y desplazan el icono hacia abajo.
-- [ ] Al terminar hover o foco, el botón y el icono regresan a su posición inicial.
-- [ ] Con movimiento reducido no se producen esos desplazamientos.
-- [ ] La animación inicial de SPEC 03 conserva su orden y duración.
-- [ ] Los seis escenarios de idioma y viewport no presentan desbordamiento horizontal.
-- [ ] Los dos CTA existentes conservan sus textos, destinos y funcionamiento.
-- [ ] `npm run lint` termina con código cero.
-- [ ] `npx tsc --noEmit` termina con código cero.
-- [ ] `npm run build` termina con código cero.
-- [ ] El informe y todas las capturas están dentro de `playwright/`.
-- [ ] No se realiza la entrega final sin la validación de los visores reales mediante Playwright MCP.
+- [x] `/es` muestra «Descargar CV» como tercer CTA.
+- [x] `/en` muestra «Download CV» como tercer CTA.
+- [x] Cada idioma abre su propio PDF de Google Drive.
+- [x] El visor se abre en una pestaña nueva con `noopener noreferrer`.
+- [x] Ambos visores reales cargan un PDF públicamente accesible.
+- [x] La pestaña de la home permanece abierta después de pulsar el CTA.
+- [x] Las dos variables están documentadas en `.env.example`.
+- [x] Si falta la URL española, se oculta el botón en `/es` sin ocultarlo en `/en` cuando este sí está configurado.
+- [x] Si falta la URL inglesa, se oculta el botón en `/en` sin ocultarlo en `/es` cuando este sí está configurado.
+- [x] Si faltan ambas URLs, no aparece ningún CTA vacío o deshabilitado.
+- [x] El botón utiliza el estilo secundario delineado.
+- [x] El icono es decorativo y tiene `aria-hidden="true"`.
+- [x] Hover y foco visible elevan sutilmente el botón y desplazan el icono hacia abajo.
+- [x] Al terminar hover o foco, el botón y el icono regresan a su posición inicial.
+- [x] Con movimiento reducido no se producen esos desplazamientos.
+- [x] La animación inicial de SPEC 03 conserva su orden y duración.
+- [x] Los seis escenarios de idioma y viewport no presentan desbordamiento horizontal.
+- [x] Los dos CTA existentes conservan sus textos, destinos y funcionamiento.
+- [x] `npm run lint` termina con código cero.
+- [x] `npx tsc --noEmit` termina con código cero.
+- [x] `npm run build` termina con código cero.
+- [x] El informe y todas las capturas están dentro de `playwright/`.
+- [x] No se realiza la entrega final sin la validación de los visores reales mediante Playwright MCP.
 
 ## Decisiones tomadas y descartadas
 
