@@ -83,7 +83,16 @@ export function HomeHero({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="inicio" className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl pt-16 pb-20 md:pt-24 md:pb-28">
+    <section id="inicio" className="relative overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="hero-dot-grid pointer-events-none absolute inset-0"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] top-[12%] h-[360px] w-[360px] rounded-full bg-dark-primary-container/12 blur-[110px]"
+      />
+      <div className="relative max-w-5xl mx-auto px-page-margin md:px-gutter-xl pt-16 pb-20 md:pt-24 md:pb-28">
       <motion.div
         className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
         variants={heroEntranceContainer}
@@ -97,7 +106,10 @@ export function HomeHero({
             variants={heroEntranceItem}
             className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm"
           >
-            <span className="w-2 h-2 rounded-full bg-status-online" aria-hidden="true" />
+            <span className="relative inline-flex h-2 w-2 items-center justify-center" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-status-online opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-status-online" />
+            </span>
             <span>{availability} · {profile.location}</span>
           </motion.span>
 
@@ -194,6 +206,7 @@ export function HomeHero({
           <TerminalCard locale={locale} />
         </motion.div>
       </motion.div>
+      </div>
     </section>
   );
 }
