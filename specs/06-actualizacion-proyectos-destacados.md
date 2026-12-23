@@ -1,6 +1,6 @@
 # SPEC 06 — Actualización de proyectos destacados
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-22
 > **Objetivo:** Actualizar la sección bilingüe de proyectos destacados para mostrar únicamente Event Manager API, Products Launcher y Mis Garantías, conservando el diseño actual y validando el resultado con Playwright MCP antes de la entrega.
@@ -138,28 +138,28 @@ El contenido resume el README público: aplicación Expo y React Native para ges
 
 ## Criterios de aceptación
 
-- [ ] `/es` y `/en` muestran exactamente tres tarjetas de proyectos destacados.
-- [ ] El orden visible es Event Manager API, Products Launcher y Mis Garantías.
-- [ ] Event Manager API conserva íntegramente su categoría, descripciones, tecnologías, URL y «★ 1».
-- [ ] GitHub Webhooks + Discord, Clean Backend Template y Docker GraphQL Service ya no aparecen.
-- [ ] Products Launcher enlaza a `https://github.com/Nest-Microservices-JE/products-launcher`.
-- [ ] Mis Garantías enlaza a `https://github.com/javierestrada26/-guarantees-app`.
-- [ ] Las categorías y tecnologías coinciden con la tabla del modelo de datos.
-- [ ] Las descripciones españolas e inglesas coinciden con el contenido acordado.
-- [ ] Los dos proyectos nuevos no muestran indicador de estrellas ni el texto «★ 0».
-- [ ] Los tres enlaces de código usan `target="_blank"` y `rel="noopener noreferrer"`.
-- [ ] Los tres enlaces abren sus repositorios públicos correctos en pestañas nuevas.
-- [ ] El grid conserva dos columnas en desktop y una columna en móvil.
-- [ ] La tercera tarjeta aparece abajo a la izquierda en desktop, sin ocupar las dos columnas.
-- [ ] No cambian los estilos de las tarjetas ni otras secciones de la home.
-- [ ] Los seis escenarios de idioma y viewport no presentan desbordamiento horizontal.
-- [ ] No aparecen errores de consola en los seis escenarios.
-- [ ] Existen capturas de `/es` y `/en` en desktop, tablet y móvil.
-- [ ] Todas las evidencias están dentro de `playwright/`.
-- [ ] `npm run lint` termina con código cero.
-- [ ] `npx tsc --noEmit` termina con código cero.
-- [ ] `npm run build` termina con código cero.
-- [ ] No se realiza la entrega final sin completar la validación de Playwright MCP.
+- [x] `/es` y `/en` muestran exactamente tres tarjetas de proyectos destacados.
+- [x] El orden visible es Event Manager API, Products Launcher y Mis Garantías.
+- [x] Event Manager API conserva íntegramente su categoría, descripciones, tecnologías, URL y «★ 1».
+- [x] GitHub Webhooks + Discord, Clean Backend Template y Docker GraphQL Service ya no aparecen.
+- [x] Products Launcher enlaza a `https://github.com/Nest-Microservices-JE/products-launcher`.
+- [x] Mis Garantías enlaza a `https://github.com/javierestrada26/-guarantees-app`.
+- [x] Las categorías y tecnologías coinciden con la tabla del modelo de datos.
+- [x] Las descripciones españolas e inglesas coinciden con el contenido acordado.
+- [x] Los dos proyectos nuevos no muestran indicador de estrellas ni el texto «★ 0».
+- [x] Los tres enlaces de código usan `target="_blank"` y `rel="noopener noreferrer"`.
+- [x] Los tres enlaces abren sus repositorios públicos correctos en pestañas nuevas.
+- [x] El grid conserva dos columnas en desktop y una columna en móvil.
+- [x] La tercera tarjeta aparece abajo a la izquierda en desktop, sin ocupar las dos columnas.
+- [x] No cambian los estilos de las tarjetas ni otras secciones de la home.
+- [x] Los seis escenarios de idioma y viewport no presentan desbordamiento horizontal.
+- [x] No aparecen errores de consola en los seis escenarios.
+- [x] Existen capturas de `/es` y `/en` en desktop, tablet y móvil.
+- [x] Todas las evidencias están dentro de `playwright/`.
+- [x] `npm run lint` termina con código cero.
+- [x] `npx tsc --noEmit` termina con código cero.
+- [x] `npm run build` termina con código cero.
+- [x] No se realiza la entrega final sin completar la validación de Playwright MCP.
 
 ## Decisiones tomadas y descartadas
 
