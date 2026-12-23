@@ -197,17 +197,86 @@
   -webkit-font-feature-settings: "liga";
 }
 
-/* Accesibilidad: movimiento reducido (bloque de la referencia + SPEC 03). */
+/* Accesibilidad: movimiento reducido (bloque de la referencia + SPEC 03 + SPEC 07). */
 @media (prefers-reduced-motion: reduce) {
   /* Entrada de la home: estado final desde el primer render, incluso
      antes de la hidratación, sin fade ni desplazamiento. */
-  [data-home-entrance] {
+  [data-home-entrance],
+  [data-scroll-reveal] {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
   }
+  .terminal-cursor {
+    animation: none !important;
+    opacity: 0.7;
+  }
+  .spotlight-card::before {
+    display: none !important;
+  }
   * {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================================================
+   Utilidades visuales y micro-interacciones (SPEC 07).
+   ======================================================================== */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(180, 197, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 15%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 15%, transparent 100%);
+}
+
+@keyframes terminalCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  margin-left: 4px;
+  border-radius: 1px;
+  background-color: var(--color-dark-primary);
+  animation: terminalCursorBlink 1.1s steps(1, end) infinite;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-duration-card-hover) var(--ease-card-hover);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(180, 197, 255, 0.085),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
   }
 }
 

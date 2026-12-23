@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Navigation } from "@/components/Navigation";
 
 const contentDir = path.join(process.cwd(), "content/blog");
 
@@ -27,12 +28,20 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <main className="shell article-page">
-      <Link className="back-link" href={`/${locale}/blog`}><ArrowLeft size={15} /> Blog</Link>
-      <p className="eyebrow">{String(post.data.category || "NOTES")} · {String(post.data.date || "")}</p>
-      <h1>{String(post.data.title || slug)}</h1>
-      <p className="article-description">{String(post.data.description || "")}</p>
-      <article className="prose"><MDXRemote source={post.content} /></article>
-    </main>
+    <>
+      <Navigation locale={locale} />
+      <main className="shell article-page">
+        <Link className="back-link" href={`/${locale}/blog`}><ArrowLeft size={15} /> Blog</Link>
+        <p className="eyebrow">{String(post.data.category || "NOTES")} · {String(post.data.date || "")}</p>
+        <h1>{String(post.data.title || slug)}</h1>
+        <p className="article-description">{String(post.data.description || "")}</p>
+        <article className="prose"><MDXRemote source={post.content} /></article>
+      </main>
+      <footer className="site-footer shell">
+        <span>© {new Date().getFullYear()} Rodrigo Estrada</span>
+        <span>Technical Notes</span>
+        <a href={`/${locale}`}>Home ↑</a>
+      </footer>
+    </>
   );
 }
